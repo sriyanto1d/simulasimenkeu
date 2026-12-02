@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
+<title>Simulasi Menteri Keuangan RI — Laboratorium Kebijakan Fiskal PKN STAN</title>
+<meta name="description" content="Simulasi 5 tahun (20 kuartal, 240 minggu) memimpin Kementerian Keuangan RI: postur APBN, lobi fraksi DPR, penugasan Kakanwil sesuai unit Eselon I, program pemerintah, dan evaluasi teori kebijakan fiskal. Media pembelajaran PKN STAN." />
+<meta name="theme-color" content="#030F29" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Menkeu RI" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD84B'/%3E%3Cpath d='M12 50h40M16 50V26l16-10 16 10v24M26 50V38h12v12' fill='none' stroke='%23030F29' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ============ TOKEN WARNA: Biru Tua #0061B2 • Biru Muda #2F7FE2 • Kuning Emas #FFD84B + netral hitam/putih ============ */
+:root{
+  --blue-d:#0061B2; --blue-l:#2F7FE2; --gold:#FFD84B; --gold-d:#B88A00;
+  --bg:#030F29; --bg2:#061B40; --panel:#0A2350;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#EAF2FF; --mut:#9FB6D8; --dim:#6F8CB5; --white:#fff; --ink:#030F29;
+  --r:18px; --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;font-size:14px;line-height:1.45;
+  background-image:radial-gradient(1100px 560px at 88% -8%,rgba(47,127,226,.24),transparent 60%),radial-gradient(900px 480px at -8% 108%,rgba(255,216,75,.08),transparent 60%);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+::selection{background:var(--gold);color:var(--ink)}
+*::-webkit-scrollbar{width:6px;height:6px}*::-webkit-scrollbar-thumb{background:rgba(47,127,226,.55);border-radius:99px}*::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- Komponen dasar ---------- */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card.flush{padding:0;overflow:hidden}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.title{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.h3{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sub{color:var(--mut);font-size:12px}
+.small{font-size:11px;color:var(--mut)}
+.grid{display:grid;gap:14px}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.split{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:1100px){.split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.split.eq{grid-template-columns:1fr 1fr}.split.dpr{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr)}}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(47,127,226,.2);color:#BBD6FF;border:1px solid rgba(47,127,226,.4);white-space:nowrap}
+.tag.gold{background:rgba(255,216,75,.16);color:var(--gold);border-color:rgba(255,216,75,.45)}
+.tag.solid{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tag.ok{background:rgba(47,127,226,.28);color:#fff}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue-d),var(--blue-l));transition:width .35s ease}
+.bar i.gold{background:linear-gradient(90deg,var(--gold-d),var(--gold))}
+.bar.lg{height:10px}
+.note{padding:10px 12px;border-radius:12px;background:rgba(47,127,226,.12);border:1px solid rgba(47,127,226,.3);font-size:11.5px;color:#CFE1FF}
+.note.gold{background:rgba(255,216,75,.1);border-color:rgba(255,216,75,.4);color:#FFF0B8}
+.note b{color:#fff}
+
+/* ---------- Tombol ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:12px;font-weight:700;font-size:12.5px;transition:transform .12s,background .15s,box-shadow .15s;white-space:nowrap;min-height:40px}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 18px -6px rgba(255,216,75,.55)}.btn-gold:hover{background:#FFE46F}
+.btn-blue{background:linear-gradient(90deg,var(--blue-d),var(--blue-l));color:#fff;box-shadow:0 6px 18px -6px rgba(0,97,178,.8)}.btn-blue:hover{filter:brightness(1.1)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid var(--line2);color:var(--txt)}.btn-ghost:hover{background:rgba(255,255,255,.13)}
+.btn-block{width:100%}
+.btn-sm{padding:7px 10px;font-size:11px;min-height:34px;border-radius:10px}
+
+/* ---------- Layar awal ---------- */
+.start{min-height:100vh;display:grid;place-items:center;padding:18px 14px calc(18px + var(--safe-b))}
+.start-card{width:100%;max-width:1060px;border-radius:26px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(10,35,80,.92),rgba(3,15,41,.96));box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.start-hero{padding:24px 24px 20px;background:linear-gradient(135deg,#002A55 0%,var(--blue-d) 60%,var(--blue-l) 100%);position:relative;overflow:hidden}
+.start-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,75,.4),transparent 70%)}
+.logo{width:54px;height:54px;border-radius:16px;background:var(--gold);color:var(--ink);display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 26px -8px rgba(255,216,75,.6)}
+.start-body{padding:22px 24px 26px;display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.start-body{grid-template-columns:1.25fr 1fr}}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.field input,.sel{width:100%;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line2);outline:none;color:var(--txt)}
+.field input:focus,.sel:focus{border-color:var(--blue-l);box-shadow:0 0 0 3px rgba(47,127,226,.25)}
+.sel option{background:#071F47;color:#fff}
+.choice{text-align:left;padding:13px;border-radius:16px;border:1.5px solid var(--line2);background:rgba(255,255,255,.04);transition:.15s;display:block;width:100%}
+.choice:hover{border-color:var(--blue-l)}
+.choice.on{border-color:var(--gold);background:rgba(255,216,75,.09)}
+.choice b{display:block;font-size:13px}.choice span{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.choice em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--blue-l);margin-top:7px}
+.choice.on em{color:var(--gold)}
+.step{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px}
+.step i{font-style:normal;width:22px;height:22px;border-radius:8px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:11px}
+
+/* ---------- Kerangka aplikasi ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(3,15,41,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topin{max-width:1360px;margin:0 auto;padding:10px 14px 4px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:38px;height:38px;border-radius:12px}
+.brand b{font-size:14px;font-weight:800;display:block;line-height:1.1}
+.brand small{font-size:10.5px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.datechip{display:flex;align-items:center;gap:12px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.datechip small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.datechip b{font-size:12.5px;color:var(--gold)}
+.pips{display:flex;gap:5px;margin-top:3px}
+.pip{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.18);transition:.2s}
+.pip.on{background:var(--gold);box-shadow:0 0 9px rgba(255,216,75,.75)}
+.tl{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:9px}
+.tl i{height:6px;border-radius:3px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;display:block}
+.tl i.done{background:var(--blue-l)}
+.tl i.cur::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w,10%);background:var(--gold)}
+.tl-lab{display:grid;grid-template-columns:repeat(5,1fr);font-size:9px;font-weight:700;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.tl-lab span.cur{color:var(--gold)}
+.kpis{display:flex;gap:8px;overflow-x:auto;padding:8px 0 8px;scrollbar-width:none}
+.kpis::-webkit-scrollbar{display:none}
+.kpi{flex:0 0 auto;min-width:96px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.kpi small{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.kpi small em{font-style:normal;color:var(--gold)}
+.kpi b{font-size:14px;font-weight:700}
+.kpi.warn{border-color:var(--gold);background:rgba(255,216,75,.13);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,216,75,.5)}50%{box-shadow:0 0 0 6px rgba(255,216,75,0)}}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1360px;margin:0 auto;padding:14px 14px calc(92px + var(--safe-b))}
+.rail{display:none}
+@media(min-width:960px){.shell{grid-template-columns:230px minmax(0,1fr);padding-bottom:30px}.rail{display:block}.bnav{display:none!important}}
+.rail-in{position:sticky;top:190px;display:flex;flex-direction:column;gap:6px}
+.navb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 13px;border-radius:14px;font-weight:700;font-size:13px;color:var(--mut);text-align:left;transition:.15s}
+.navb:hover{background:rgba(255,255,255,.07);color:#fff}
+.navb.on{background:linear-gradient(90deg,var(--blue-d),var(--blue-l));color:#fff;box-shadow:0 8px 20px -8px rgba(0,97,178,.9)}
+.navb .bd{min-width:20px;padding:1px 6px;border-radius:99px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;text-align:center}
+.navb .bd.zero{background:rgba(255,255,255,.12);color:var(--mut)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(3,15,41,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding:6px 4px calc(6px + var(--safe-b))}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border-radius:12px;font-size:9.5px;font-weight:700;color:var(--dim);position:relative}
+.bnav button span.ic{font-size:17px;line-height:1}
+.bnav button{font-size:9px!important;letter-spacing:-.01em}
+.bnav button.on{color:var(--gold);background:rgba(255,216,75,.08)}
+.bnav .bd{position:absolute;top:1px;right:14%;min-width:16px;padding:0 4px;border-radius:99px;background:var(--gold);color:var(--ink);font-size:9px;font-weight:800;text-align:center}
+.view{animation:rise .22s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Konten ---------- */
+.news{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,rgba(0,97,178,.45),rgba(47,127,226,.12) 70%,rgba(255,216,75,.08))}
+.news .nh{font-size:17px;font-weight:800;margin-top:3px;line-height:1.3}
+.event{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.event.urgent{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,216,75,.25),0 18px 40px -24px rgba(255,216,75,.5)}
+.event-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 15px;background:rgba(47,127,226,.14);border-bottom:1px solid var(--line)}
+.event-b{padding:15px;display:flex;flex-direction:column;gap:12px}
+.event h4{font-size:15.5px;font-weight:800;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);transition:.15s}
+.opt:hover{border-color:var(--gold);background:rgba(255,216,75,.08)}
+.opt b{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.opt b em{font-style:normal;color:var(--gold);font-size:11.5px;white-space:nowrap}
+.opt span{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
+.empty{text-align:center;padding:26px 16px;color:var(--mut);font-size:12.5px}
+.empty .big{font-size:30px;margin-bottom:6px}
+.stat{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.stat small{display:block;font-size:10.5px;font-weight:700;color:var(--mut)}
+.stat b{display:block;font-size:17px;margin-top:2px}
+.stat.gold{background:rgba(255,216,75,.1);border-color:rgba(255,216,75,.45)}
+.stat.gold b{color:var(--gold)}
+.stat.blue{background:linear-gradient(135deg,var(--blue-d),#00316A)}
+.logline{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.logline:last-child{border:0}
+.logline i{width:8px;height:8px;border-radius:50%;background:var(--blue-l);margin-top:5px;flex-shrink:0}
+.logline i.success{background:#fff}.logline i.warn{background:var(--gold)}.logline i.important{background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.logline time{font-size:10px;color:var(--dim);margin-right:6px}
+.rule{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rule:last-child{border:0}
+.rule b.ok{color:#9CC6FF}.rule b.bad{color:var(--gold)}
+
+/* Studio APBN */
+.sl{margin-bottom:14px}
+.sl .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px}
+.sl .lab b{color:var(--gold)}
+.sl p{font-size:10.5px;color:var(--dim);margin-top:5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--blue-d);border:3px solid var(--gold);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue-d);border:3px solid var(--gold);cursor:pointer}
+.proj{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.proj{grid-template-columns:repeat(5,1fr)}}
+
+/* DPR */
+.seatbar{display:flex;height:20px;border-radius:99px;overflow:hidden;border:1px solid var(--line2);background:rgba(255,255,255,.06)}
+.seatbar i{display:block;height:100%;border-right:1px solid rgba(3,15,41,.6);transition:.3s}
+.fac{display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+
+/* Modal */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(1,8,22,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.overlay{align-items:center;padding:16px}}
+.modal{width:100%;max-width:700px;max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0B2858,#061A3F);border:1px solid var(--line2);border-radius:24px 24px 0 0;overflow:hidden;animation:rise .22s ease-out}
+@media(min-width:640px){.modal{border-radius:24px}}
+.modal-h{padding:16px 20px;background:linear-gradient(90deg,#00316A,var(--blue-d) 70%,var(--blue-l));display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-h .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);font-weight:800;flex-shrink:0}
+.modal-b{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;font-size:13px}
+.modal-f{padding:12px 20px calc(14px + var(--safe-b));border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;background:rgba(0,0,0,.18)}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-b));z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+@media(min-width:960px){.toasts{bottom:24px}}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:14px;font-size:12px;font-weight:700;border:1px solid var(--blue-l);background:#0A2F66;color:#fff;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);animation:rise .22s}
+.toast.gold{background:var(--gold);color:var(--ink);border-color:var(--gold-d)}
+.footer{text-align:center;font-size:10.5px;color:var(--dim);padding:6px 14px 18px}
+.chart{width:100%;height:220px}
+.legend{display:flex;gap:12px;font-size:11px;font-weight:700;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:4px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.ratingbox{display:flex;align-items:center;gap:14px}
+.ratingbox .big{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+
+/* Tabel postur APBN */
+.ptab{font-size:12.5px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 54px;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line)}
+.prow.hd{position:sticky;top:0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:rgba(6,27,64,.95);border-radius:10px 10px 0 0}
+.prow .n{text-align:right;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.prow.l0{background:rgba(47,127,226,.2);font-weight:800}
+.prow.l1{font-weight:700}
+.prow.l2{color:var(--mut)}.prow.l2 .t{padding-left:16px}
+.prow.l1 .t{padding-left:6px}
+.prow.key{background:rgba(255,216,75,.13);color:var(--gold);font-weight:800;border-top:1px solid rgba(255,216,75,.5)}
+.prow .n.chg{color:var(--gold)}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 78px 78px;font-size:11.5px}.prow .p{display:none}}
+.stackbar{display:flex;height:22px;border-radius:8px;overflow:hidden;border:1px solid var(--line2)}
+.stackbar i{display:block;height:100%}
+.lg2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:10.5px;color:var(--mut)}
+.lg2 i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* Tangga eskalasi */
+.ladder{display:flex;gap:4px;align-items:center;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.ladder span{flex:1;text-align:center;padding:5px 3px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--dim);border:1px solid var(--line)}
+.ladder span.done{background:rgba(47,127,226,.25);color:#BBD6FF;text-decoration:line-through}
+.ladder span.now{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+@media print{
+  :root{--txt:#000;--mut:#333;--dim:#555;--bg:#fff;--line:#bbb;--line2:#999}
+  body{background:#fff!important;color:#000}
+  .topbar .btn,.rail,.bnav,.noprint,.toasts{display:none!important}
+  .card,.stat,.event{background:#fff!important;border:1px solid #999!important;color:#000!important;break-inside:avoid}
+  .eyebrow,.h3,.title,.mono,b{color:#000!important}
+  .shell{display:block;padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= LAYAR PELANTIKAN ================= -->
+<section id="start-screen" class="start">
+  <div class="start-card">
+    <div class="start-hero">
+      <div class="row" style="gap:14px;position:relative;z-index:1;align-items:flex-start">
+        <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div>
+          <span class="tag gold">PKN STAN • D-IV Manajemen Keuangan Negara</span>
+          <h1 style="font-size:clamp(22px,4.5vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.15">SIMULASI MENTERI KEUANGAN RI</h1>
+          <p style="font-size:12.5px;color:#D6E6FF;margin-top:6px">Laboratorium Teori dan Kebijakan Fiskal • Masa jabatan 5 tahun • 20 kuartal • 240 minggu</p>
+        </div>
+      </div>
+    </div>
+    <div class="start-body">
+      <div class="stack" style="gap:20px">
+        <div>
+          <div class="step"><i>1</i> Identitas Pejabat</div>
+          <div class="grid cols-2" style="gap:12px">
+            <div class="field"><label for="input-nama">Nama Menteri Keuangan / Mahasiswa</label><input id="input-nama" type="text" value="Dr. Pratama Nusantara, S.E., M.P.P." maxlength="60" autocomplete="off" /></div>
+            <div class="field"><label for="input-nim">NIM / Kelas (untuk rapor cetak)</label><input id="input-nim" type="text" value="D-IV MKN Semester 7" maxlength="40" autocomplete="off" /></div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><i>2</i> Latar Belakang & Keunggulan Awal</div>
+          <div class="grid cols-3" id="bg-selector" style="gap:10px"></div>
+        </div>
+        <div>
+          <div class="step"><i>3</i> Skenario Tantangan Makro-Fiskal</div>
+          <div class="grid cols-3" id="scenario-selector" style="gap:10px"></div>
+        </div>
+      </div>
+      <div class="stack" style="justify-content:space-between;gap:18px">
+        <div class="card" style="background:rgba(255,255,255,.04)">
+          <span class="tag gold">⚖️ Mandat Menteri Keuangan RI</span>
+          <h3 style="font-size:16px;font-weight:800;margin:10px 0 10px">Alur Satu Minggu Kerja</h3>
+          <ol style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--mut)">
+            <li><b style="color:#fff">1 · Nota Dinas.</b> Putuskan kejadian dalam negeri, global, integritas, dan program pemerintah.</li>
+            <li><b style="color:#fff">2 · Postur APBN.</b> Atur tarif, belanja, dan pembiayaan dalam batas UU 17/2003 dan UUD 1945.</li>
+            <li><b style="color:#fff">3 · Politik & Diplomasi.</b> Lobi 8 fraksi partai (≥291 dari 580 kursi) dan jalankan diplomasi keuangan.</li>
+            <li><b style="color:#fff">4 · Kabinet & Daerah.</b> Arahkan Wamen, Dirjen, Kepala Badan; selesaikan masalah daerah: Kakanwil → Dirjen → Menkeu.</li>
+            <li><b style="color:#fff">5 · Lanjut Minggu.</b> Tiga Poin Aksi per minggu, evaluasi tiap kuartal, peringkat kredit tiap akhir tahun.</li>
+          </ol>
+        </div>
+        <div class="stack" style="gap:10px">
+          <button id="btn-start-sim" data-act="start" class="btn btn-gold btn-block" style="min-height:48px;font-size:14px">Lantik & Mulai Masa Jabatan (Tahun 1) ➔</button>
+          <button id="btn-resume-sim" data-act="resume" class="btn btn-ghost btn-block hidden"><span>📂 Lanjutkan Simulasi Tersimpan</span> <span id="resume-meta" class="mono small"></span></button>
+          <p class="small" style="text-align:center">Basis hukum: UUD 1945 Pasal 18A, 23–23G, 31(4), 33–34 • UU 17/2003 • Game edukatif fiksi, bukan prediksi kebijakan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APLIKASI UTAMA ================= -->
+<div id="game-app" class="hidden">
+  <header class="topbar noprint">
+    <div class="topin">
+      <div class="row between wrap" style="gap:10px">
+        <div class="brand">
+          <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div><b>Menteri Keuangan RI</b><small><span id="hdr-nama"></span> • <span id="hdr-bg"></span></small></div>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">
+          <div class="datechip">
+            <div><small>Masa Jabatan</small><b id="hdr-date" class="mono">Thn 1 • Q1 • Mgg 1/12</b></div>
+            <div><small>Poin Aksi</small><div class="pips" id="hdr-ap"></div></div>
+          </div>
+          <button id="btn-next-week" data-act="next" class="btn btn-gold">Lanjut Minggu ➔</button>
+          <button id="btn-next-month" data-act="month" class="btn btn-ghost btn-sm" title="Lompat 4 minggu; berhenti bila ada nota dinas mendesak atau akhir kuartal">+1 Bln</button>
+          <button data-act="guide" class="btn btn-ghost btn-sm" title="Panduan & literatur" aria-label="Panduan">❓</button>
+          <button data-act="menu" class="btn btn-ghost btn-sm" title="Simpan / mulai ulang" aria-label="Menu sesi">⟲</button>
+        </div>
+      </div>
+      <div class="tl" id="tl-bar" aria-label="Linimasa 20 kuartal"></div>
+      <div class="tl-lab" id="tl-lab"></div>
+      <div class="kpis" id="kpi-strip"></div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail noprint"><nav class="rail-in" id="rail-nav" aria-label="Navigasi"></nav></aside>
+    <main id="view" class="stack" aria-live="polite"></main>
+  </div>
+  <nav class="bnav noprint" id="bottom-nav" aria-label="Navigasi bawah"></nav>
+  <div class="footer noprint">Simulasi Menteri Keuangan RI • Media pembelajaran Teori dan Kebijakan Fiskal • D-IV Manajemen Keuangan Negara, PKN STAN</div>
+</div>
+
+<!-- ================= MODAL & TOAST ================= -->
+<div id="modal-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-h">
+      <div><div id="modal-kicker" class="eyebrow" style="color:var(--gold)"></div><h3 id="modal-title" style="font-size:18px;font-weight:800;line-height:1.25"></h3></div>
+      <button class="x" data-act="close" aria-label="Tutup">✕</button>
+    </div>
+    <div id="modal-body" class="modal-b"></div>
+    <div id="modal-footer" class="modal-f"></div>
+  </div>
+</div>
+<div id="toast-container" class="toasts"></div>
+
+<script>
+(function () {
+'use strict';
+const STORAGE_KEY = 'simulasi_menkeu_ri_pknstan_v4';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// =====================================================================
+// DATA REFERENSI (Eselon I, 8 fraksi DPR fiktif, reformasi, isu daerah, nota dinas)
+// =====================================================================
+      // ===== PIMPINAN KEMENTERIAN KEUANGAN (nama pejabat fiktif) =====
+      // kind: wamen | sekjen | dirjen | badan | itjen ; kanwil: unit punya Kantor Wilayah vertikal
+      const CABINET_INIT = [
+        { id: 'WAMENKEU1', kind: 'wamen', post: 'Wakil Menteri Keuangan I', short: 'Wamenkeu I', name: 'Dr. Bagas Wicaksana Hadiningrat, M.Sc.', mandate: 'Pembiayaan, Kekayaan Negara, dan Risiko serta Internasional dan Sektor Keuangan', oversees: ['DJPPR', 'DJKN', 'DJSEF', 'DJSPSK'], capacity: 76, integrity: 82 },
+        { id: 'WAMENKEU2', kind: 'wamen', post: 'Wakil Menteri Keuangan II', short: 'Wamenkeu II', name: 'Prof. Laksmi Paramita Dewanti, Ph.D.', mandate: 'Penerimaan Negara', oversees: ['DJP', 'DJBC'], capacity: 78, integrity: 84 },
+        { id: 'WAMENKEU3', kind: 'wamen', post: 'Wakil Menteri Keuangan III', short: 'Wamenkeu III', name: 'Ir. Raden Satria Mahendra, M.P.A.', mandate: 'APBN dan Manajemen Birokrasi', oversees: ['DJA', 'DJPb', 'DJPK', 'SETJEN', 'ITJEN', 'BTIIK', 'BPPK'], capacity: 77, integrity: 83 },
+        { id: 'SETJEN', kind: 'sekjen', post: 'Sekretaris Jenderal', short: 'Sekjen', name: 'Drs. Hendarto Prawirakusumo, M.M.', role: 'Koordinasi internal, perencanaan, SDM, hukum, keuangan, dan reformasi birokrasi Kemenkeu.', capacity: 76, integrity: 80 },
+        { id: 'DJSEF', kind: 'dirjen', post: 'Direktur Jenderal Strategi Ekonomi dan Fiskal', short: 'DJSEF', name: 'Dr. Ayu Kartika Sasmita, M.Ec.', role: 'Kajian makro-fiskal, KEM-PPKF, strategi kebijakan lintas sektor, dan evaluasi kebijakan fiskal.', capacity: 79, integrity: 83 },
+        { id: 'DJA', kind: 'dirjen', post: 'Direktur Jenderal Anggaran', short: 'DJA', name: 'Dr. Wisnu Aryasuta, M.Sc.', role: 'Penyusunan APBN, spending review, subsidi, standar biaya K/L, dan PNBP.', capacity: 77, integrity: 81 },
+        { id: 'DJP', kind: 'dirjen', post: 'Direktur Jenderal Pajak', short: 'DJP', name: 'Ir. Bambang Cakrawinata, M.B.A.', role: 'Penerimaan pajak, KPP Madya/Pratama, kepatuhan, dan CoreTax.', capacity: 75, integrity: 74, kanwil: true },
+        { id: 'DJBC', kind: 'dirjen', post: 'Direktur Jenderal Bea dan Cukai', short: 'DJBC', name: 'Dr. Rizal Anggara Putra, M.Si.', role: 'Kepabeanan, cukai, pemberantasan rokok ilegal, KITE IKM, dan fasilitasi ekspor.', capacity: 74, integrity: 73, kanwil: true },
+        { id: 'DJPb', kind: 'dirjen', post: 'Direktur Jenderal Perbendaharaan', short: 'DJPb', name: 'Dra. Sulastri Wirayudha, M.Ak.', role: 'Pelaksanaan APBN, serapan DIPA K/L, penyaluran TKD/Dana Desa, dan kas negara.', capacity: 78, integrity: 80, kanwil: true },
+        { id: 'DJKN', kind: 'dirjen', post: 'Direktur Jenderal Kekayaan Negara', short: 'DJKN', name: 'Dr. Teguh Prakoso Aditama, M.M.', role: 'Pengelolaan BMN, penilaian aset, piutang negara, dan lelang.', capacity: 72, integrity: 79, kanwil: true },
+        { id: 'DJPK', kind: 'dirjen', post: 'Direktur Jenderal Perimbangan Keuangan', short: 'DJPK', name: 'Dr. Nur Hidayati Syamsuri, M.P.P.', role: 'Transfer ke Daerah (DAU, DBH, DAK), pajak dan retribusi daerah, serta pinjaman daerah.', capacity: 75, integrity: 81 },
+        { id: 'DJPPR', kind: 'dirjen', post: 'Direktur Jenderal Pengelolaan Pembiayaan dan Risiko', short: 'DJPPR', name: 'Dr. Arya Prasetya Wardhana, CFA', role: 'Penerbitan SBN/Sukuk, pinjaman, manajemen risiko fiskal, dan hubungan investor.', capacity: 79, integrity: 82 },
+        { id: 'DJSPSK', kind: 'dirjen', post: 'Direktur Jenderal Stabilitas dan Pengembangan Sektor Keuangan', short: 'DJSPSK', name: 'Dr. Maya Kusumaningrum, M.Fin.', role: 'Sekretariat KSSK, stabilitas sistem keuangan, pengembangan pasar keuangan, dan sektor keuangan.', capacity: 77, integrity: 82 },
+        { id: 'ITJEN', kind: 'itjen', post: 'Inspektur Jenderal', short: 'Itjen', name: 'Dr. Hartono Sugiarto, CFE', role: 'Pengawasan internal, penegakan integritas, dan tindak lanjut temuan audit.', capacity: 76, integrity: 88 },
+        { id: 'BTIIK', kind: 'badan', post: 'Kepala Badan Teknologi, Informasi, dan Intelijen Keuangan', short: 'BTIIK', name: 'Ir. Dimas Pangestu Nugraha, M.T.', role: 'Teknologi informasi, data, analitik, dan intelijen keuangan (dukungan CoreTax dan risk engine).', capacity: 73, integrity: 80 },
+        { id: 'BPPK', kind: 'badan', post: 'Kepala Badan Pendidikan dan Pelatihan Keuangan', short: 'BPPK', name: 'Prof. Dr. Endah Purnamasari, M.Pd.', role: 'Pendidikan kedinasan (PKN STAN), pelatihan SDM keuangan negara, dan penguatan kompetensi.', capacity: 78, integrity: 85 },
+      ];
+      const NAME_POOL = {
+        dirjen: ['Dr. Galih Prasetyo Utomo, M.Sc.', 'Dr. Ratna Widyaningsih, M.Ec.', 'Ir. Candra Wibisana, M.P.P.', 'Dr. Fajar Nugroho Santosa, M.Si.', 'Dra. Mariana Setiabudi, M.Ak.', 'Dr. Yudhistira Kencana, M.A.', 'Dr. Larasati Pangestuti, M.Fin.', 'Dr. Ilham Mahardika, M.B.A.'],
+        badan: ['Ir. Prabu Santoso, M.T.', 'Prof. Dr. Kartini Rahayuningsih, M.Pd.', 'Dr. Aditya Perdana, M.Kom.', 'Dr. Wulandari Cahyaningrum, M.Ed.'],
+        sekjen: ['Drs. Sudarmaji Wiratmoko, M.M.', 'Dr. Nirmala Handayani, M.P.A.', 'Ir. Joko Basuki Pramono, M.M.'],
+        itjen: ['Dr. Anwar Setiadi, CFE', 'Dr. Sekar Ayuningtyas, CIA', 'Drs. Priyono Hadinegoro, M.Ak.'],
+      };
+      const ESELON1_INIT = CABINET_INIT;
+
+      // ===== 8 FRAKSI PARTAI POLITIK DI DPR RI (nama parpol fiktif; total 580 kursi) =====
+      const FACTIONS_INIT = [
+        { id: 'f1', name: 'Fraksi Partai Bhinneka Raya', code: 'PBR', seats: 112, stance: 'Nasionalis-populis • Pro-infrastruktur & pertumbuhan', support: 64, pref: 'infra', color: '#0061B2' },
+        { id: 'f2', name: 'Fraksi Partai Karya Mandala', code: 'PKM', seats: 98, stance: 'Pro-pasar & insentif usaha', support: 58, pref: 'bisnis', color: '#2F7FE2' },
+        { id: 'f3', name: 'Fraksi Partai Tani Sejahtera', code: 'PTS', seats: 88, stance: 'Pro-subsidi pangan & perlindungan sosial', support: 52, pref: 'sosial', color: '#FFD84B' },
+        { id: 'f4', name: 'Fraksi Partai Nusa Berdaulat', code: 'PNB', seats: 74, stance: 'Pro-otonomi daerah & TKD', support: 55, pref: 'daerah', color: '#00406F' },
+        { id: 'f5', name: 'Fraksi Partai Pilar Reformasi', code: 'PPR', seats: 64, stance: 'Pro-disiplin fiskal & transparansi', support: 66, pref: 'disiplin', color: '#7FB2F0' },
+        { id: 'f6', name: 'Fraksi Partai Cakrawala Madani', code: 'PCM', seats: 56, stance: 'Kritis pajak konsumsi & utang', support: 44, pref: 'sosial', color: '#B88A00' },
+        { id: 'f7', name: 'Fraksi Partai Wiyata Mulia', code: 'PWM', seats: 48, stance: 'Pro-UMKM, pendidikan & tenaga kerja', support: 57, pref: 'bisnis', color: '#9FC7FF' },
+        { id: 'f8', name: 'Fraksi Partai Lestari Bahari', code: 'PLB', seats: 40, stance: 'Kritis belanja, audit BPK & transisi hijau', support: 48, pref: 'disiplin', color: '#5A6F94' },
+      ];
+
+      const REFORMS_CATALOG = [
+        {
+          id: 'ref_mto', title: 'Ekspansi KPP Madya (MTO) & Rasio AR', unit: 'DJP',
+          theory: 'Basri, Felix, Hanna & Olken (2019)',
+          desc: 'Memindahkan WP badan menengah-besar ke KPP Madya dengan rasio Account Representative 3x lebih intensif.',
+          weeksTotal: 10, apCost: 2, effectText: '+0.45% Tax Ratio permanen, formalisasi tenaga kerja meningkat tanpa distorsi tarif.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_coretax', title: 'Modernisasi Sistem Inti Perpajakan (CoreTax)', unit: 'DJP',
+          theory: 'State Capacity & Digital Public Finance',
+          desc: 'Integrasi data NIK-NPWP, faktur elektronik real-time, dan kepatuhan berbasis analitik risiko.',
+          weeksTotal: 14, apCost: 2, effectText: '+0.55% Tax Ratio, +8 Kapasitas DJP, +6 Efisiensi Kepatuhan.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_subsidy', title: 'Transformasi Subsidi Energi ke Bantuan Terarah', unit: 'DJA',
+          theory: 'CEQ & Targeting (Afkar et al.; Alatas et al.)',
+          desc: 'Mengalihkan sebagian subsidi komoditas menjadi bantuan langsung berbasis DTKS/Self-Targeting.',
+          weeksTotal: 12, apCost: 2, effectText: 'Efisiensi belanja subsidi -Rp 65 T/thn, Gini -0.008, Kemiskinan -0.4%.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_taxmorale', title: 'Transparansi APBN Kita & Kontrak Sosial Fiskal', unit: 'DJPb',
+          theory: 'Behavioral Public Finance — Besley (2020)',
+          desc: 'Publikasi terbuka alokasi rupiah pajak dan penguatan budaya integritas untuk membangun resiprositas wajib pajak.',
+          weeksTotal: 8, apCost: 1, effectText: '+10 Tax Morale / Kepercayaan Publik, +0.20% Tax Ratio sukarela, jaga Opini WTP.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_tkd', title: 'Reformasi TKD Berbasis Kinerja & Hard Budget Constraint', unit: 'DJPb',
+          theory: 'SGFF — Oates (1999), Qian & Roland (1998), Weingast',
+          desc: 'Menerapkan step-function insentif lokal, memperkuat local taxing power, dan mencegah soft budget constraint Pemda.',
+          weeksTotal: 10, apCost: 2, effectText: '+0.25% Pertumbuhan PDB, +8 Fungsi Alokasi, +8 Dukungan Fraksi Daerah.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_green', title: 'Pajak Karbon & Pembiayaan Transisi Hijau', unit: 'DJPPR',
+          theory: 'Pigouvian Taxation & Green Fiscal Policy',
+          desc: 'Implementasi bertahap pajak karbon sektor energi dan penerbitan Green Sukuk berstandar global.',
+          weeksTotal: 12, apCost: 2, effectText: '-0.20% Yield SBN, +8 Kepercayaan Pasar, +0.18% Pendapatan Negara.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_bmn', title: 'Optimalisasi Aset BMN & PNBP Produktif', unit: 'DJKN',
+          theory: 'Public Asset Management & Non-Tax Revenue',
+          desc: 'Skema kerja sama pemanfaatan aset negara idle di kota besar menjadi sumber PNBP berkelanjutan.',
+          weeksTotal: 8, apCost: 1, effectText: '+Rp 45 T PNBP/thn, +8 Kapasitas DJKN, +6 Fungsi Alokasi.',
+          done: false, progress: 0, active: false,
+        },
+        {
+          id: 'ref_spending', title: 'Spending Review & E-Procurement Terintegrasi', unit: 'DJA',
+          theory: 'Public Procurement & Fiscal Discipline (Best et al.; Velasco)',
+          desc: 'Pemangkasan belanja birokrasi duplikatif dan audit digital pengadaan barang/jasa K/L.',
+          weeksTotal: 9, apCost: 2, effectText: 'Hemat belanja operasional Rp 35 T/thn, +Rp 30 T SAL, +5 Kepercayaan Pasar.',
+          done: false, progress: 0, active: false,
+        },
+      ];
+
+      const REGIONAL_ISSUES_POOL = [
+        {
+          region: 'Kalimantan Timur & Selatan', title: 'Celah Kepatuhan Pajak Sektor Tambang & Sawit',
+          desc: 'Laporan pengawasan menunjukkan banyak korporasi komoditas belum melaporkan omzet riil secara akurat.',
+          correctUnit: 'DJP', severity: 'Tinggi', theory: 'Tax Administration & Enforcement (Basri et al., 2019)',
+          penaltyWeekly: { taxRatio: -0.02, publicTrust: -0.5 }, reward: { taxRatio: 0.14, publicTrust: 2, marketTrust: 2 },
+        },
+        {
+          region: 'Kepulauan Riau & Sumatera Utara', title: 'Lonjakan Penyelundupan & Peredaran Rokok Ilegal',
+          desc: 'Pelabuhan tikus di pesisir timur Sumatera mengalami lonjakan barang kena cukai ilegal yang menggerus penerimaan negara.',
+          correctUnit: 'DJBC', severity: 'Tinggi', theory: 'Excise Enforcement & Border Control',
+          penaltyWeekly: { taxRatio: -0.02, marketTrust: -0.5 }, reward: { taxRatio: 0.12, publicTrust: 3, alokasi: 2 },
+        },
+        {
+          region: 'Sulawesi Selatan & Papua', title: 'Penumpukan Serapan DIPA & Macetnya Penyaluran TKD',
+          desc: 'Realisasi belanja modal K/L dan penyaluran Dana Desa/DAK Fisik triwulan berjalan di bawah 30%, menghambat ekonomi daerah.',
+          correctUnit: 'DJPb', severity: 'Sedang', theory: 'Fiscal Federalism & Public Expenditure Management (Oates)',
+          penaltyWeekly: { gdpGrowth: -0.03, alokasi: -0.8 }, reward: { gdpGrowth: 0.12, alokasi: 4, dprBoost: 2 },
+        },
+        {
+          region: 'DKI Jakarta & Jawa Barat', title: 'Sengketa & Aset BMN Idle Bernilai Strategis',
+          desc: 'Sejumlah lahan dan gedung Barang Milik Negara di kawasan pusat bisnis terbengkalai dan rawan sengketa pihak ketiga.',
+          correctUnit: 'DJKN', severity: 'Sedang', theory: 'State Asset Governance & PNBP Optimization',
+          penaltyWeekly: { alokasi: -0.6, publicTrust: -0.4 }, reward: { sal: 25, alokasi: 4, marketTrust: 2 },
+        },
+        {
+          region: 'Jawa Timur & Bali-Nusra', title: 'Hambatan Fasilitas KITE IKM & Dwelling Time Pelabuhan',
+          desc: 'Eksportir IKM mengeluhkan lambatnya restitusi kepabeanan dan antrean kontainer yang menekan daya saing ekspor.',
+          correctUnit: 'DJBC', severity: 'Sedang', theory: 'Trade Facilitation & Open Economy Circular Flow (X-M)',
+          penaltyWeekly: { gdpGrowth: -0.02, cad: -0.03 }, reward: { gdpGrowth: 0.10, cad: 0.12, marketTrust: 3 },
+        },
+        {
+          region: 'Jawa Tengah & DIY', title: 'Antrean Restitusi PPN & Edukasi Wajib Pajak UMKM',
+          desc: 'Pelaku usaha manufaktur padat karya membutuhkan percepatan restitusi PPN dan asistensi kepatuhan sukarela.',
+          correctUnit: 'DJP', severity: 'Sedang', theory: 'Tax Compliance & Behavioral Reciprocity (Besley, 2020)',
+          penaltyWeekly: { publicTrust: -0.6, gdpGrowth: -0.02 }, reward: { publicTrust: 4, taxRatio: 0.10, gdpGrowth: 0.08 },
+        },
+        {
+          region: 'Sumatera Selatan & Lampung', title: 'Kendala Verifikasi Penerima Bansos & Dana Desa',
+          desc: 'Ketidaksinkronan rekening penyaluran kas daerah dan data penerima manfaat menghambat transfer ke desa.',
+          correctUnit: 'DJPb', severity: 'Tinggi', theory: 'Transfer Efficiency & Targeting (Alatas et al.)',
+          penaltyWeekly: { distribusi: -0.8, publicTrust: -0.7 }, reward: { distribusi: 4, publicTrust: 4, dprBoost: 2 },
+        },
+        {
+          region: 'Maluku & Nusa Tenggara', title: 'Penilaian Aset Infrastruktur & Piutang Negara Macet',
+          desc: 'Diperlukan percepatan revaluasi aset proyek strategis dan penyelesaian piutang negara demi mempertahankan opini WTP BPK.',
+          correctUnit: 'DJKN', severity: 'Sedang', theory: 'Public Sector Accounting & BPK Audit (Pasal 23E UUD 1945)',
+          penaltyWeekly: { marketTrust: -0.5, alokasi: -0.5 }, reward: { marketTrust: 3, alokasi: 3, sal: 18 },
+        },
+      ];
+
+      const EVENTS_POOL = [
+        {
+          id: 'ev_oil_shock', tag: 'Guncangan Eksternal • Subsidi',
+          title: 'Harga Minyak Dunia Melonjak ke USD 98/Barel',
+          desc: 'Kenaikan harga minyak mentah dunia membuat proyeksi belanja subsidi BBM membengkak hingga Rp 95 Triliun. Anda harus menentukan respons kebijakan fiskal segera.',
+          theory: 'Fungsi Stabilisasi & Distribusi (Subsidi Komoditas vs Kompensasi BLT Terarah)',
+          options: [
+            { label: 'Usulkan Tahan Harga BBM & Tambah Alokasi Subsidi', desc: 'Menjaga inflasi & popularitas jangka pendek, namun melebarkan defisit APBN secara tajam.', effects: { subAdj: 60, inflation: -0.2, publicTrust: 5, marketTrust: -6, dprAll: 3, stabilisasi: -4 }, news: 'Pemerintah Putuskan Tahan Harga BBM, Pasar Cermati Pelebaran Defisit APBN' },
+            { label: 'Usulkan Penyesuaian Harga BBM + Kompensasi BLT Terarah', desc: 'Mengamankan APBN sambil melindungi 40% rumah tangga termiskin (pola kompensasi TNP2K/2013).', effects: { subAdj: -30, sosAdj: 25, inflation: 0.45, publicTrust: -3, marketTrust: 7, gini: -0.004, distribusi: 5, stabilisasi: 4 }, news: 'Menkeu Realokasi Subsidi BBM ke Bantuan Langsung Terarah, Investor SBN Apresiasi' },
+            { label: 'Automatic Adjustment Belanja Birokrasi K/L', desc: 'Menjaga defisit tetap terkendali (harga BBM ditetapkan bersama Presiden/ESDM) melalui realokasi belanja operasional K/L.', effects: { sal: -35, publicTrust: 2, marketTrust: 3, presTrust: -2, alokasi: 3, stabilisasi: 3 }, news: 'Kemenkeu Lakukan Automatic Adjustment Belanja K/L untuk Redam Lonjakan Subsidi Energi' },
+          ],
+        },
+        {
+          id: 'ev_kssk_fed', tag: 'Koordinasi Moneter–Fiskal • KSSK',
+          title: 'Bank Sentral Global Naikkan Suku Bunga, Rupiah Tertekan',
+          desc: 'Bank Indonesia menaikkan BI-Rate sebesar 25 bps. Jika fiskal terlalu ekspansif (Active Fiscal + Active Monetary / Fight Regime), yield SBN dan inflasi akan melonjak.',
+          theory: 'Koordinasi Fiskal–Moneter (Leeper, 1991; Bianchi & Melosi — AM/PF vs AM/AF)',
+          options: [
+            { label: 'Sinkronisasi Kebijakan (Passive Fiscal / Konsolidasi)', desc: 'Menahan penerbitan SBN baru & menjaga defisit rendah agar selaras dengan kebijakan BI.', effects: { yieldDelta: -0.22, fxDelta: -220, marketTrust: 8, gdpGrowth: -0.10, stabilisasi: 6, ksskAligned: true }, news: 'Sinergi KSSK Solid: Kemenkeu dan BI Redam Volatilitas Rupiah dan Yield SBN' },
+            { label: 'Tetap Ekspansif Fiskal (Active Fiscal / Fight Regime)', desc: 'Mengabaikan pengetatan moneter dan memperbesar stimulus. Risiko konflik rezim AM/AF!', effects: { yieldDelta: 0.48, fxDelta: 380, inflation: 0.35, gdpGrowth: 0.18, marketTrust: -9, stabilisasi: -7, ksskAligned: false }, news: 'Pasar Khawatirkan Ketidakselarasan Fiskal-Moneter, Yield SBN 10 Tahun Naik Tajam' },
+            { label: 'Optimalkan SBN Ritel Domestik & Gunakan SAL', desc: 'Mengurangi ketergantungan investor asing dengan mengandalkan likuiditas domestik.', effects: { sal: -40, yieldDelta: -0.10, fxDelta: -80, marketTrust: 4, publicTrust: 2, stabilisasi: 3, ksskAligned: true }, news: 'DJPPR Perkuat Basis Investor SBN Domestik untuk Meredam Tekanan Eksternal' },
+          ],
+        },
+        {
+          id: 'ev_mto_vs_rate', tag: 'Kebijakan Perpajakan • DJP',
+          title: 'Dilema Penerimaan Pajak: Naikkan Tarif atau Perkuat Administrasi?',
+          desc: 'Realisasi pajak triwulan melambat. Sebagian penasihat mengusulkan kenaikan tarif PPh Badan, sementara kajian empiris menyarankan ekspansi administrasi KPP Madya.',
+          theory: 'Tax Administration vs. Tax Rates (Basri, Felix, Hanna & Olken, NBER 2019)',
+          options: [
+            { label: 'Perkuat Pengawasan KPP Madya & Rasio AR', desc: 'Meningkatkan kepatuhan dan formalisasi perusahaan tanpa menaikkan beban tarif statutori.', effects: { taxRatio: 0.25, sal: -15, gdpGrowth: 0.06, marketTrust: 5, publicTrust: 3, alokasi: 3 }, news: 'Kemenkeu Fokus Reformasi Administrasi Pajak Berbasis Data, Dunia Usaha Sambut Positif' },
+            { label: 'Naikkan Tarif PPh Badan +1% Secara Langsung', desc: 'Menaikkan potensi penerimaan di atas kertas, namun menimbulkan distorsi investasi & protes usaha.', effects: { pphDelta: 1, taxRatio: 0.15, gdpGrowth: -0.18, marketTrust: -5, dprAll: -3 }, news: 'Kenaikan Tarif PPh Badan Picu Kekhawatiran Pelaku Usaha Soal Daya Saing Investasi' },
+            { label: 'Berikan Insentif Tax Holiday Luas', desc: 'Mendorong investasi cepat namun menggerus basis pajak (tax expenditure membengkak).', effects: { taxRatio: -0.18, gdpGrowth: 0.14, marketTrust: 4, publicTrust: -2 }, news: 'Pemerintah Perluas Insentif Fiskal Investasi, Pengamat Ingatkan Erosi Basis Pajak' },
+          ],
+        },
+        {
+          id: 'ev_common_pool', tag: 'Ekonomi Politik Anggaran • DJA',
+          title: 'Desakan Tambahan Anggaran dari K/L Belanja (Spending Ministries)',
+          desc: 'Lima kementerian teknis mengajukan tambahan anggaran proyek senilai Rp 80 Triliun secara bersamaan. Sebagai Guardian of the Treasury, bagaimana sikap Anda?',
+          theory: 'Common Pool Problem & Disiplin Fiskal (Velasco, 1999; Tornell & Lane)',
+          options: [
+            { label: 'Tolak & Wajibkan Analisis Manfaat-Biaya (CBA)', desc: 'Menegakkan disiplin fiskal ketat dan meminta K/L melakukan realokasi internal terlebih dahulu.', effects: { marketTrust: 7, presTrust: 2, dprAll: -4, alokasi: 5, stabilisasi: 4 }, news: 'Menkeu Tegas Tolak Usulan Anggaran Tanpa Kajian Manfaat-Biaya yang Kuat' },
+            { label: 'Setujui Selektif Proyek Multiplier Tinggi (Rp 30 T)', desc: 'Kompromi terukur untuk proyek infrastruktur produktif dan layanan dasar.', effects: { infAdj: 30, gdpGrowth: 0.12, dprAll: 2, marketTrust: 1, alokasi: 3 }, news: 'Kemenkeu Setujui Tambahan Anggaran Terbatas Khusus Proyek Prioritas Produktif' },
+            { label: 'Akomodasi Penuh Permintaan K/L (Rp 80 T)', desc: 'Meredam tekanan politik seketika, namun merusak disiplin fiskal dan melebarkan defisit.', effects: { infAdj: 50, sal: -30, dprAll: 6, marketTrust: -8, stabilisasi: -6 }, news: 'Belanja K/L Membengkak, Ekonom Soroti Melemahnya Disiplin Anggaran Negara' },
+          ],
+        },
+        {
+          id: 'ev_soft_budget', tag: 'Desentralisasi Fiskal • DJPK',
+          title: 'Tiga Pemda & BUMD Mengajukan Dana Talangan (Bailout) Defisit',
+          desc: 'Sejumlah Pemerintah Daerah dan BUMD mengalami defisit kas akibat proyek kurang produktif dan meminta talangan tambahan dari APBN. Keputusan Anda menentukan ekspektasi Hard vs Soft Budget Constraint.',
+          theory: 'Soft vs. Hard Budget Constraint & SGFF (Qian & Roland, 1998; Weingast)',
+          options: [
+            { label: 'Tegakkan Hard Budget Constraint (Tolak Bailout, Wajib Restrukturisasi)', desc: 'Menghindari moral hazard Pemda di masa depan dan menjaga kredibilitas APBN.', effects: { marketTrust: 7, alokasi: 5, dprAll: -3, stabilisasi: 4 }, news: 'Kemenkeu Tegakkan Hard Budget Constraint Daerah, Cegah Moral Hazard Fiskal' },
+            { label: 'Berikan Pinjaman Daerah Bersyarat Ketat (Re-profiling + Pengawasan DJPb)', desc: 'Mencegah terhentinya layanan publik dasar sambil mewajibkan efisiensi belanja daerah.', effects: { sal: -20, alokasi: 3, dprAll: 2, marketTrust: 2 }, news: 'Kemenkeu Terapkan Skema Pinjaman Daerah Bersyarat untuk Restrukturisasi Fiskal Pemda' },
+            { label: 'Berikan Hibah Talangan Penuh dari APBN (Soft Budget Constraint)', desc: 'Sangat disukai kepala daerah dan fraksi daerah, namun memicu moral hazard belanja daerah.', effects: { tkdAdj: 40, dprAll: 6, marketTrust: -7, alokasi: -5 }, news: 'Dana Talangan APBN ke Daerah Tuai Kritik Risiko Soft Budget Constraint' },
+          ],
+        },
+        {
+          id: 'ev_integrity_scandal', tag: 'Behavioral Public Finance • Itjen',
+          title: 'Viral Dugaan Gaya Hidup Mewah Oknum Aparatur Perpajakan',
+          desc: 'Publik ramai memperbincangkan integritas aparat di media sosial. Kepercayaan dan resiprositas wajib pajak (Tax Morale) terancam anjlok.',
+          theory: 'State Capacity, Reciprocity & Social Contract (Besley, 2020)',
+          options: [
+            { label: 'Copot Oknum, Audit Harta Terbuka & Gandeng KPK/PPATK', desc: 'Tindakan tegas dan transparan untuk memulihkan kontrak sosial & kepercayaan wajib pajak.', effects: { publicTrust: 7, marketTrust: 4, presTrust: 4, taxRatio: 0.08, eselonBoost: { unit: 'DJP', val: 4 } }, news: 'Menkeu Copot Oknum & Buka Audit Transparan, Kepercayaan Wajib Pajak Pulih' },
+            { label: 'Proses Internal Tertutup Tanpa Pernyataan Publik', desc: 'Menghindari kegaduhan birokrasi, tetapi publik menilai Kemenkeu tidak transparan.', effects: { publicTrust: -9, taxRatio: -0.15, dprAll: -4 }, news: 'Respons Lamban Kasus Integritas Picu Penurunan Sentimen Wajib Pajak' },
+            { label: 'Luncurkan Portal Transparansi "Ke Mana Uang Pajakmu Pergi"', desc: 'Kombinasi penindakan disiplin dengan komunikasi resiprositas layanan publik.', effects: { publicTrust: 5, taxRatio: 0.10, sal: -10, distribusi: 2 }, news: 'Kemenkeu Perkuat Kontrak Sosial Fiskal Lewat Portal Transparansi Penggunaan Pajak' },
+          ],
+        },
+        {
+          id: 'ev_pkh_targeting', tag: 'Perlindungan Sosial • Distribusi',
+          title: 'Evaluasi Efektivitas Penyaluran PKH & Bansos Daerah',
+          desc: 'Survei lapangan menunjukkan masih adanya exclusion error dan inclusion error pada penyaluran bansos. Tim teknis menawarkan pembaruan mekanisme pendaftaran.',
+          theory: 'Self-Targeting vs Automatic PMT Screening di Indonesia (Alatas et al.; TNP2K)',
+          options: [
+            { label: 'Terapkan Mekanisme Self-Targeting + Verifikasi PMT', desc: 'Mendorong rumah tangga miskin mendaftar aktif sehingga ketepatan sasaran meningkat tajam.', effects: { gini: -0.006, poverty: -0.35, distribusi: 6, publicTrust: 4, sal: -12 }, news: 'Inovasi Penargetan Bansos Berbasis Self-Targeting Percepat Penurunan Kemiskinan' },
+            { label: 'Pertahankan Pendataan Top-Down Reguler (DTKS)', desc: 'Biaya perubahan rendah dan stabil secara administratif, dampak penurunan Gini moderat.', effects: { distribusi: 1, publicTrust: 1 }, news: 'Kemenkeu Pertahankan Skema Penyaluran Perlindungan Sosial Reguler' },
+            { label: 'Perluas Cakupan Bansos Secara Universal di Daerah Rentan', desc: 'Menghilangkan exclusion error dan populer, namun membebani APBN.', effects: { sosAdj: 45, publicTrust: 6, dprAll: 4, marketTrust: -4, poverty: -0.25 }, news: 'Perluasan Bansos Dongkrak Daya Beli Masyarakat, Defisit Anggaran Dipantau Ketat' },
+          ],
+        },
+        {
+          id: 'ev_twin_deficit', tag: 'Neraca Pembayaran • Ekonomi Terbuka',
+          title: 'Harga Komoditas Ekspor Merosot, CAD Melebar ke -2.4% PDB',
+          desc: 'Penurunan surplus perdagangan memperlebar Defisit Transaksi Berjalan (CAD). Studi empiris Indonesia menunjukkan risiko Twin Deficits jangka panjang jika defisit APBN ikut melebar.',
+          theory: 'Twin Deficits Hypothesis & EWS Krisis Utang (Handoyo et al., Heliyon 2020)',
+          options: [
+            { label: 'Kawal Defisit APBN Ketat & Beri Insentif Hilirisasi Ekspor', desc: 'Menjaga keseimbangan makroekonomi terbuka sekaligus memperkuat penerimaan devisa.', effects: { cad: 0.45, marketTrust: 6, yieldDelta: -0.12, stabilisasi: 5, sal: -15 }, news: 'Kemenkeu Kendalikan Risiko Twin Deficits Lewat Disiplin APBN dan Insentif Ekspor' },
+            { label: 'Biarkan Defisit Melebar untuk Menopang Konsumsi Domestik', desc: 'Menjaga pertumbuhan PDB jangka pendek, namun memperburuk CAD dan memicu sinyal EWS.', effects: { gdpGrowth: 0.14, cad: -0.45, fxDelta: 280, yieldDelta: 0.25, marketTrust: -6, stabilisasi: -5 }, news: 'Defisit Transaksi Berjalan dan APBN Sama-Sama Melebar, Analis Peringatkan Sinyal EWS' },
+          ],
+        },
+        {
+          id: 'ev_middle_class', tag: 'Kelas Menengah & Daya Beli • IFLS',
+          title: 'Tekanan Biaya Hidup Mengancam Kelas Menengah Rentan',
+          desc: 'Data sosioekonomi menunjukkan kelompok kelas menengah bawah (emerging/aspiring middle class) rentan turun kelas akibat inflasi pangan dan biaya pendidikan.',
+          theory: 'Mobilitas Kelas Menengah Indonesia (Dartanto et al. / IFLS)',
+          options: [
+            { label: 'Insentif PPh 21 DTP & Bantuan Pangan Terarah', desc: 'Menjaga daya beli kelas pekerja formal dan kelas menengah sebagai tulang punggung ekonomi.', effects: { taxRatio: -0.10, gdpGrowth: 0.14, publicTrust: 6, distribusi: 5, poverty: -0.2 }, news: 'Paket Insentif Kelas Menengah Kemenkeu Jaga Konsumsi Rumah Tangga Tetap Kuat' },
+            { label: 'Insentif Fiskal Daerah (TKD) Khusus Pengendalian Inflasi Pangan', desc: 'Memberi insentif bagi Pemda yang berhasil menjaga kestabilan harga pangan daerah.', effects: { inflation: -0.35, tkdAdj: 20, publicTrust: 4, stabilisasi: 5, dprAll: 2 }, news: 'Insentif Fiskal Daerah Tekan Inflasi Pangan, Daya Beli Kelas Menengah Terjaga' },
+          ],
+        },
+        {
+          id: 'ev_bpk_audit', tag: 'Akuntabilitas • Pasal 23E UUD 1945',
+          title: 'Pemeriksaan Pendahuluan BPK atas Laporan Keuangan Pemerintah Pusat',
+          desc: 'BPK menemukan beberapa catatan penatausahaan piutang pajak dan pengadaan di sejumlah K/L yang berpotensi memengaruhi opini WTP.',
+          theory: 'Konstitusi Fiskal Pasal 23E UUD 1945 & Akuntabilitas Publik',
+          options: [
+            { label: 'Tindak Lanjuti 100% Rekomendasi BPK & Perketat Verifikasi DJPb', desc: 'Memastikan opini Wajar Tanpa Pengecualian (WTP) tetap terjaga dan kepercayaan investor solid.', effects: { bpkStatus: 'WTP', marketTrust: 5, publicTrust: 4, alokasi: 3, eselonBoost: { unit: 'DJPb', val: 4 } }, news: 'Kemenkeu Tuntaskan Tindak Lanjut Temuan BPK, Opini WTP LKPP Dipertahankan' },
+            { label: 'Minta Perpanjangan Waktu Penyelesaian Administratif', desc: 'Menghemat tenaga birokrasi saat ini, namun berisiko menurunkan kualitas opini audit.', effects: { bpkStatus: 'WDP', marketTrust: -5, publicTrust: -4, dprAll: -3 }, news: 'Fraksi DPR Soroti Lambannya Tindak Lanjut Temuan BPK di Beberapa Satuan Kerja' },
+          ],
+        },
+        {
+          id: 'ev_windfall', tag: 'Penerimaan SDA • Pengelolaan Siklus',
+          title: 'Windfall PNBP Sumber Daya Alam Melampaui Target Rp 75 Triliun',
+          desc: 'Kenaikan harga komoditas menghasilkan lonjakan PNBP tak terduga. Banyak pihak mendesak dana tersebut segera dibelanjakan tahun ini juga.',
+          theory: 'Resource Revenue Management & Counter-Cyclical Buffer (Frankel, 2011)',
+          options: [
+            { label: 'Simpan Rp 55 T ke SAL (Fiscal Buffer) & Rp 20 T Dana Abadi Pendidikan', desc: 'Kebijakan counter-cyclical yang bijak seperti praktik terbaik dana stabilisasi fiskal.', effects: { sal: 55, marketTrust: 7, alokasi: 4, stabilisasi: 6, dprAll: -2 }, news: 'Menkeu Amankan Windfall Komoditas ke SAL & Dana Abadi, Rating Kredit Menguat' },
+            { label: 'Belanjakan Seluruhnya untuk Proyek Infrastruktur & TKD', desc: 'Memicu pertumbuhan pro-siklikal dan sangat disukai DPR, namun rawan saat harga berbalik turun.', effects: { gdpGrowth: 0.22, inflation: 0.3, dprAll: 6, publicTrust: 4, stabilisasi: -4 }, news: 'Windfall Komoditas Digelontorkan untuk Akselerasi Proyek Daerah dan Infrastruktur' },
+          ],
+        },
+        {
+          id: 'ev_procurement', tag: 'Efisiensi Belanja • Kegagalan Pemerintah',
+          title: 'Ketidakefisienan Pengadaan Publik & Birokrasi Risk-Averse',
+          desc: 'Kajian menemukan disparitas harga pengadaan barang/jasa antar-instansi akibat lemahnya kapasitas pejabat pengadaan dan prosedur berbelit (red tape).',
+          theory: 'Public Procurement (Best, Hjort & Szakonyi) & Bureaucratic Risk Aversion (Stiglitz)',
+          options: [
+            { label: 'Wajibkan E-Katalog Nasional & Tingkatkan Kapasitas PPK', desc: 'Menekan harga kontrak secara kompetitif tanpa menurunkan kualitas output layanan publik.', effects: { alokasi: 6, sal: 20, publicTrust: 3, marketTrust: 3 }, news: 'Digitalisasi Pengadaan Publik Kemenkeu Hemat Belanja Negara Puluhan Triliun' },
+            { label: 'Terapkan Pemotongan Pagu Belanja Barang Secara Merata 5%', desc: 'Cepat menghemat anggaran, namun berpotensi menghambat operasional layanan penting.', effects: { sal: 30, alokasi: -3, gdpGrowth: -0.06 }, news: 'Pemangkasan Pagu Belanja Barang Merata Menuai Keluhan Instansi Layanan Publik' },
+          ],
+        },
+      ];
+
+// ---- Kategori nota dinas (pola "kejadian dalam & luar negeri, program pemerintah, kasus korupsi") ----
+const CAT_LABEL = { domestic: 'Dalam Negeri', global: 'Global & Eksternal', integrity: 'Integritas & Tata Kelola', program: 'Program Pemerintah' };
+const EVENT_CAT = {
+  ev_oil_shock: 'global', ev_kssk_fed: 'global', ev_mto_vs_rate: 'domestic', ev_common_pool: 'domestic',
+  ev_soft_budget: 'domestic', ev_integrity_scandal: 'integrity', ev_pkh_targeting: 'program', ev_twin_deficit: 'global',
+  ev_middle_class: 'domestic', ev_bpk_audit: 'integrity', ev_windfall: 'global', ev_procurement: 'integrity',
+};
+EVENTS_POOL.forEach((e) => { e.cat = EVENT_CAT[e.id] || 'domestic'; });
+
+EVENTS_POOL.push(
+  {
+    id: 'ev_global_slowdown', cat: 'global', tag: 'Perekonomian Global • Fungsi Stabilisasi',
+    title: 'Perlambatan Ekonomi Mitra Dagang Utama',
+    desc: 'Pertumbuhan mitra dagang utama melambat dan permintaan ekspor melemah. Sejumlah ekonom mendorong stimulus fiskal, sebagian lain mengingatkan ruang fiskal yang terbatas.',
+    theory: 'Kebijakan Fiskal Kontra-Siklikal & Multiplier (Keynesian) vs. Ruang Fiskal (Velasco, 1999)',
+    options: [
+      { label: 'Stimulus Belanja Modal Terukur', desc: 'Menambah belanja infrastruktur padat karya secara selektif untuk menopang permintaan agregat.', effects: { infAdj: 25, gdpGrowth: 0.12, marketTrust: -2, stabilisasi: 3, dprAll: 2 }, news: 'Kemenkeu Tambah Belanja Modal Terukur untuk Redam Perlambatan Global' },
+      { label: 'Jaga Disiplin Fiskal, Andalkan Bauran Moneter', desc: 'Menahan ekspansi anggaran dan menyerahkan peredaman siklus pada koordinasi dengan Bank Indonesia.', effects: { marketTrust: 4, gdpGrowth: -0.12, stabilisasi: 2, ksskAligned: true }, news: 'Menkeu Pertahankan Disiplin Fiskal di Tengah Perlambatan Global' },
+      { label: 'Insentif Ekspor & Fasilitas KITE', desc: 'Memberi fasilitas kepabeanan dan perpajakan bagi eksportir, dengan biaya penerimaan yang terbatas.', effects: { taxRatio: -0.05, cad: 0.2, gdpGrowth: 0.05, publicTrust: 1 }, news: 'Insentif Fiskal Eksportir Diperluas, Ekspor Manufaktur Diharapkan Bertahan' },
+    ],
+  },
+  {
+    id: 'ev_tariff', cat: 'global', tag: 'Perdagangan Internasional • DJBC',
+    title: 'Kebijakan Tarif Dagang Mitra Utama Menekan Ekspor Manufaktur',
+    desc: 'Salah satu mitra dagang utama menaikkan tarif impor atas produk manufaktur Indonesia. Eksportir padat karya menghadapi risiko penurunan pesanan.',
+    theory: 'Ekonomi Terbuka: Identitas (S − I) = (G − T) + (X − M) dan Fasilitasi Perdagangan',
+    options: [
+      { label: 'Diversifikasi Pasar & Percepat Layanan Kepabeanan', desc: 'Memperkuat dwelling time, restitusi, dan promosi pasar alternatif tanpa membebani APBN.', effects: { cad: 0.15, marketTrust: 3, gdpGrowth: -0.04, eselonBoost: { unit: 'DJBC', val: 3 } }, news: 'Kemenkeu Percepat Fasilitasi Kepabeanan dan Diversifikasi Pasar Ekspor' },
+      { label: 'Insentif PPh Impor Bahan Baku & Subsidi Bunga', desc: 'Menurunkan biaya produksi eksportir sementara waktu dengan biaya perpajakan moderat.', effects: { taxRatio: -0.1, gdpGrowth: 0.08, sal: -10, publicTrust: 1 }, news: 'Paket Insentif Bahan Baku Ekspor Diumumkan, Pengusaha Manufaktur Menyambut' },
+      { label: 'Tarif Balasan atas Impor Tertentu', desc: 'Sinyal keras kepada mitra dagang, tetapi berisiko menaikkan harga domestik dan memicu eskalasi.', effects: { inflation: 0.3, marketTrust: -5, cad: 0.1, publicTrust: -2 }, news: 'Tarif Balasan Diberlakukan, Analis Peringatkan Risiko Eskalasi Dagang' },
+    ],
+  },
+  {
+    id: 'ev_sbn_auction', cat: 'global', tag: 'Manajemen Utang • DJPPR',
+    title: 'Lelang SBN Sepi Peminat, Investor Asing Mengurangi Kepemilikan',
+    desc: 'Penawaran masuk pada lelang SBN terakhir jauh di bawah target. DJPPR meminta arahan: menaikkan imbal hasil, menunda, atau mencari sumber lain.',
+    theory: 'Koordinasi Fiskal–Moneter dan Dominasi Fiskal (Leeper, 1991; Sargent & Wallace)',
+    options: [
+      { label: 'Naikkan Imbal Hasil Penawaran', desc: 'Menarik investor dengan biaya bunga lebih tinggi, menjaga kredibilitas jadwal penerbitan.', effects: { yieldDelta: 0.3, marketTrust: -2, stabilisasi: -1 }, news: 'Pemerintah Terima Yield Lebih Tinggi untuk Pastikan Target Pembiayaan Tercapai' },
+      { label: 'Tunda Penerbitan & Gunakan SAL', desc: 'Memanfaatkan bantalan kas sambil menunggu kondisi pasar membaik.', effects: { sal: -35, yieldDelta: -0.05, marketTrust: 3, stabilisasi: 2 }, news: 'DJPPR Tunda Penerbitan, Kas Negara Jadi Penyangga Sementara' },
+      { label: 'Skema Pembagian Beban dengan Bank Sentral', desc: 'Menekan yield dalam jangka pendek, tetapi mengaburkan batas fiskal–moneter dan merusak independensi BI.', effects: { ksskAligned: false, marketTrust: -6, yieldDelta: -0.2, stabilisasi: -4, inflation: 0.2 }, news: 'Wacana Burden Sharing Fiskal–Moneter Picu Kekhawatiran Independensi Bank Sentral' },
+    ],
+  },
+  {
+    id: 'ev_disaster', cat: 'domestic', tag: 'Belanja Tidak Terduga • DJA & DJPb',
+    title: 'Bencana Alam Besar di Dua Provinsi',
+    desc: 'Banjir bandang dan longsor merusak infrastruktur dan permukiman. Pemda meminta bantuan segera, sementara pos dana cadangan terbatas.',
+    theory: 'Fungsi Stabilisasi & Pengelolaan Risiko Fiskal (Dana Cadangan, Belanja Tidak Terduga)',
+    options: [
+      { label: 'Cairkan Dana Siap Pakai & Realokasi Cadangan', desc: 'Respons cepat memakai pos cadangan nasional dan bantuan tunai terarah kepada korban.', effects: { sal: -40, publicTrust: 5, dprAll: 3, alokasi: 2 }, news: 'Pemerintah Cairkan Dana Siap Pakai untuk Penanganan Bencana' },
+      { label: 'Refocusing Belanja K/L Tanpa Menambah Defisit', desc: 'Menggeser pagu K/L yang serapannya rendah ke penanganan bencana.', effects: { sal: -15, publicTrust: 3, marketTrust: 2, alokasi: 1 }, news: 'Kemenkeu Lakukan Refocusing Anggaran K/L untuk Penanganan Bencana' },
+      { label: 'Tunggu Kajian Kerusakan Lengkap', desc: 'Menjaga kas, tetapi respons dinilai lamban dan menimbulkan keluhan publik dan fraksi daerah.', effects: { publicTrust: -8, dprAll: -3, presTrust: -3 }, news: 'Respons Anggaran Penanganan Bencana Dinilai Lamban oleh Fraksi DPR' },
+    ],
+  },
+  {
+    id: 'ev_pilkada', cat: 'domestic', tag: 'Desentralisasi Fiskal • Tahun Politik Daerah',
+    title: 'Tahun Pilkada Serentak: Tekanan Hibah dan Transfer ke Daerah',
+    desc: 'Menjelang pilkada serentak, sejumlah kepala daerah dan fraksi meminta tambahan TKD dan hibah. Risiko siklus politik anggaran meningkat.',
+    theory: 'Political Budget Cycle & Soft Budget Constraint (Qian & Roland, 1998; Weingast)',
+    options: [
+      { label: 'Tegakkan Formula DAU/DBH Tanpa Tambahan', desc: 'Menjaga kredibilitas formula transfer dan menghindari moral hazard, dengan risiko resistensi fraksi.', effects: { marketTrust: 4, dprAll: -4, alokasi: 3 }, news: 'Kemenkeu Konsisten pada Formula Transfer ke Daerah di Tahun Pilkada' },
+      { label: 'DAK/Insentif Berbasis Kinerja', desc: 'Memberi tambahan terbatas hanya untuk daerah yang memenuhi indikator kinerja belanja.', effects: { tkdAdj: 25, dprAll: 3, alokasi: 2, sal: -10 }, news: 'Insentif Fiskal Daerah Berbasis Kinerja Disalurkan Menjelang Pilkada' },
+      { label: 'Hibah Tambahan Ad Hoc ke Daerah', desc: 'Sangat populer di DPR, tetapi menggerus disiplin dan membuka preseden bailout.', effects: { tkdAdj: 45, dprAll: 6, marketTrust: -6, alokasi: -4 }, news: 'Hibah Tambahan Daerah Tuai Kritik Soal Disiplin Anggaran' },
+    ],
+  },
+  {
+    id: 'ev_customs', cat: 'integrity', tag: 'Tata Kelola • DJBC & Itjen',
+    title: 'Dugaan Penyimpangan Pemeriksaan Barang Impor di Pelabuhan',
+    desc: 'Laporan media dan pengaduan masyarakat mengindikasikan praktik tidak wajar pada jalur pemeriksaan barang. Penerimaan bea masuk dan kepercayaan pelaku usaha terancam.',
+    theory: 'Reciprocity, State Capacity & Integritas Aparatur (Besley, 2020)',
+    options: [
+      { label: 'Audit Forensik, Rotasi Pejabat, Libatkan Penegak Hukum', desc: 'Penindakan terbuka untuk memulihkan kepercayaan dan memperkuat budaya integritas.', effects: { publicTrust: 5, marketTrust: 3, taxRatio: 0.06, eselonBoost: { unit: 'DJBC', val: 4 } }, news: 'Menkeu Perintahkan Audit Forensik dan Rotasi Pejabat Kepabeanan' },
+      { label: 'Selesaikan Secara Internal Tanpa Publikasi', desc: 'Meredam kegaduhan jangka pendek, tetapi publik menilai kurang transparan.', effects: { publicTrust: -6, taxRatio: -0.1, dprAll: -2 }, news: 'Penanganan Internal Kasus Kepabeanan Dinilai Kurang Transparan' },
+      { label: 'Risk Engine Otomatis & Kanal Pelaporan Pelanggaran', desc: 'Mengurangi diskresi pemeriksa lewat analitik risiko dan perlindungan whistleblower.', effects: { publicTrust: 4, taxRatio: 0.08, sal: -12, eselonBoost: { unit: 'DJBC', val: 3 } }, news: 'DJBC Luncurkan Penilaian Risiko Otomatis untuk Kurangi Diskresi Pemeriksaan' },
+    ],
+  },
+  {
+    id: 'ev_food', cat: 'program', tag: 'Ketahanan Pangan • Fungsi Stabilisasi',
+    title: 'Lonjakan Harga Beras dan Pangan Strategis',
+    desc: 'Gangguan produksi dan distribusi mendorong harga pangan strategis. Inflasi pangan menekan daya beli rumah tangga miskin dan rentan.',
+    theory: 'Stabilisasi Harga & Perlindungan Sosial Adaptif (Alatas et al.; TNP2K)',
+    options: [
+      { label: 'Dukungan Anggaran Operasi Pasar & Cadangan Pangan', desc: 'Menkeu menyediakan pagu dan skema pembayaran; pelaksana operasi pasar adalah Bapanas/Bulog.', effects: { inflation: -0.3, sal: -20, stabilisasi: 3, publicTrust: 3 }, news: 'Operasi Pasar dan Cadangan Pangan Diperkuat untuk Tekan Harga Beras' },
+      { label: 'Bantuan Pangan Tambahan Terarah', desc: 'Menambah bantuan pada desil termiskin berbasis DTSEN, harga pasar dibiarkan menyesuaikan.', effects: { sosAdj: 20, inflation: -0.15, distribusi: 3, poverty: -0.1 }, news: 'Bantuan Pangan Tambahan Disalurkan ke Rumah Tangga Rentan' },
+      { label: 'Tidak Menambah Alokasi Anggaran', desc: 'Menjaga APBN, tetapi inflasi pangan berlarut dan kepercayaan publik menurun.', effects: { inflation: 0.4, publicTrust: -5, stabilisasi: -4 }, news: 'Harga Pangan Terus Naik, Kritik pada Respons Fiskal Menguat' },
+    ],
+  },
+  {
+    id: 'ev_housing', cat: 'program', tag: 'Pembiayaan Perumahan • Barang Merit',
+    title: 'Backlog Pembiayaan Perumahan dan Kuota FLPP Hampir Habis',
+    desc: 'Kuota pembiayaan perumahan bersubsidi untuk masyarakat berpenghasilan rendah hampir terpakai sebelum akhir tahun, sementara permintaan kredit tetap tinggi.',
+    theory: 'Barang Merit & Pembiayaan Perumahan (Musgrave, 1959) serta Fungsi Alokasi',
+    options: [
+      { label: 'Tambah Kuota FLPP dengan Subsidi Selisih Bunga', desc: 'Mempercepat akses rumah layak huni dengan tambahan belanja yang dapat diprediksi.', effects: { infAdj: 15, alokasi: 4, gdpGrowth: 0.06, publicTrust: 3, sal: -15 }, news: 'Kuota Pembiayaan Perumahan Ditambah untuk Penuhi Permintaan Kredit Rumah MBR' },
+      { label: 'Skema Pembiayaan Campuran (KPR Subsidi + SBN Perumahan)', desc: 'Mengombinasikan subsidi terarah dengan pendanaan pasar modal untuk menekan beban APBN.', effects: { alokasi: 3, marketTrust: 2, gdpGrowth: 0.04, publicTrust: 1 }, news: 'Pemerintah Dorong Skema Pembiayaan Campuran untuk Perumahan Rakyat' },
+      { label: 'Pertahankan Kuota Awal', desc: 'Menjaga disiplin anggaran, namun antrean pembeli rumah bersubsidi memanjang.', effects: { distribusi: -2, publicTrust: -2 }, news: 'Antrean Rumah Bersubsidi Memanjang Setelah Kuota Dipertahankan' },
+    ],
+  },
+);
+
+// ---- Program Prioritas Pemerintah (opsi akselerasi di atas anggaran dasar) ----
+const PROGRAMS = [
+  { id: 'gizi', icon: '🍽️', title: 'Pendanaan Program Gizi Nasional', cost: 110, theory: 'Fungsi Distribusi & Investasi SDM (Musgrave; Alatas et al.)',
+    desc: 'Menkeu menaikkan pagu dan menjamin mekanisme penyaluran dana (BA K/L pelaksana); eksekusi program oleh K/L terkait.',
+    effectText: 'Kemiskinan dan Gini menurun lebih cepat, kepercayaan publik naik; tambahan Rp 110 T/tahun.' },
+  { id: 'perumahan', icon: '🏠', title: 'Subsidi & Pembiayaan Perumahan (FLPP)', cost: 40, theory: 'Barang Merit & Pembiayaan Perumahan (Musgrave, 1959)',
+    desc: 'Menkeu menetapkan kuota dukungan subsidi selisih bunga dan pembiayaan melalui mekanisme APBN.',
+    effectText: 'Fungsi alokasi naik, PDB sedikit terdongkrak; tambahan Rp 40 T/tahun.' },
+  { id: 'pangan', icon: '🌾', title: 'Dukungan Anggaran Ketahanan Pangan', cost: 65, theory: 'Fungsi Stabilisasi & Kebijakan Harga Pangan',
+    desc: 'Pagu irigasi, cadangan pangan pemerintah, dan penyangga harga; pelaksana Kementan, PU, Bapanas, dan Bulog.',
+    effectText: 'Inflasi lebih rendah, fungsi alokasi naik, tekanan impor berkurang; tambahan Rp 65 T/tahun.' },
+  { id: 'koperasi', icon: '🤝', title: 'Dukungan Pembiayaan UMKM & Koperasi (KUR/UMi)', cost: 50, theory: 'Inklusi Keuangan & Ekonomi Kerakyatan (UUD 1945 Pasal 33)',
+    desc: 'Subsidi bunga, penjaminan, dan pembiayaan ultra mikro yang dikelola Kemenkeu bersama lembaga penyalur.',
+    effectText: 'PDB dan formalisasi basis pajak naik perlahan; risiko kredit macet menggerus kepercayaan pasar; tambahan Rp 50 T/tahun.' },
+];
+
+// ---- Peringkat kredit (skala fiksi untuk simulasi) ----
+const RATINGS = ['BB+', 'BBB-', 'BBB', 'BBB+', 'A-'];
+
+const BG_OPTIONS = [
+  { id: 'akademisi', icon: '🎓', name: 'Guru Besar Fiskal', desc: 'Kredibilitas kajian tinggi, kuat di pasar dan reformasi pajak.', perk: '+6 Pasar • −3 Lobi DPR' },
+  { id: 'teknokrat', icon: '🏛️', name: 'Teknokrat Karir', desc: 'Menguasai birokrasi vertikal Eselon I dan Kanwil seluruh RI.', perk: '+8 Kapasitas Eselon I • +5 Tax Morale' },
+  { id: 'praktisi', icon: '📊', name: 'Ekonom Pasar', desc: 'Disukai investor SBN, biaya bunga utang lebih rendah.', perk: '−0,25% Yield SBN • +8 Pasar' },
+];
+const SCENARIOS = [
+  { id: 'normal', k: 'Skenario A • Baseline', name: 'Ekonomi Terbuka Stabil', desc: 'Defisit awal 2,38%, utang 39,2% PDB. Cocok untuk simulasi terstruktur.' },
+  { id: 'gejolak', k: 'Skenario B • Menengah', name: 'Gejolak Eksternal & Kurs', desc: 'Tekanan energi, suku bunga global tinggi, dan risiko Twin Deficits. Nota dinas global lebih sering.' },
+  { id: 'konsolidasi', k: 'Skenario C • Kritis', name: 'Ruang Fiskal Sempit', desc: 'Defisit awal 2,86%, utang 45,5% PDB. Disiplin fiskal dan lobi DPR diuji ketat.' },
+];
+
+const TABS = [
+  { id: 'dashboard', ic: '📋', label: 'Meja Kerja', long: 'Meja Kerja & Agenda' },
+  { id: 'apbn', ic: '💰', label: 'APBN', long: 'Postur APBN' },
+  { id: 'kabinet', ic: '👔', label: 'Kabinet', long: 'Kabinet Kemenkeu' },
+  { id: 'politik', ic: '🏛️', label: 'Politik', long: 'Politik: DPR & Diplomasi' },
+  { id: 'daerah', ic: '🗺️', label: 'Daerah', long: 'Masalah Daerah' },
+  { id: 'program', ic: '🎯', label: 'Program', long: 'Program & Reformasi' },
+  { id: 'analisis', ic: '📈', label: 'Analisis', long: 'Analisis & Teori TKF' },
+];
+
+const LITERATURE = [
+  'Musgrave (1959) — tiga fungsi fiskal: alokasi, distribusi, stabilisasi',
+  'Basri, Felix, Hanna & Olken (2019) — administrasi pajak (KPP Madya) vs. tarif',
+  'Besley (2020) — state capacity, reciprocity, dan tax morale',
+  'Leeper (1991) & Bianchi–Melosi — koordinasi fiskal–moneter',
+  'Oates (1999), Qian & Roland (1998), Weingast — federalisme fiskal dan hard budget constraint',
+  'Velasco (1999) — common pool problem dan disiplin fiskal',
+  'Handoyo et al. (2020) — Twin Deficits dan Early Warning System utang',
+  'Alatas et al. — penargetan bansos (self-targeting vs. PMT)',
+  'Best, Hjort & Szakonyi — pengadaan publik dan efisiensi belanja',
+  'UUD 1945 Pasal 18A, 23–23G, 31(4), 33–34 dan UU 17/2003 tentang Keuangan Negara',
+];
+
+
+// ---- Dasar kewenangan Menteri Keuangan per nota dinas ----
+const AUTH_BASIS = {
+  ev_oil_shock: 'UU APBN & UU 17/2003: Menkeu menetapkan alokasi subsidi; harga BBM diputuskan bersama Presiden/ESDM',
+  ev_kssk_fed: 'UU 9/2016 PPKSK: Menkeu selaku Ketua KSSK',
+  ev_mto_vs_rate: 'UU KUP/PPh: kebijakan dan administrasi perpajakan (PMK); perubahan tarif lewat UU',
+  ev_common_pool: 'UU 17/2003 Pasal 6: Menkeu selaku pengelola fiskal dan BUN',
+  ev_soft_budget: 'UU HKPD: pembinaan dan pengendalian pinjaman daerah oleh Menkeu',
+  ev_integrity_scandal: 'Pembinaan pegawai Kemenkeu; koordinasi dengan KPK/PPATK',
+  ev_pkh_targeting: 'Menkeu menetapkan pagu dan skema penyaluran; data DTSEN oleh BPS/Kemensos',
+  ev_twin_deficit: 'Menkeu menyusun kebijakan fiskal; moneter dan kurs oleh Bank Indonesia',
+  ev_middle_class: 'Insentif pajak (PPh 21 DTP) lewat PMK; TKD oleh Menkeu',
+  ev_bpk_audit: 'Pasal 23E UUD 1945 & UU 15/2004: tindak lanjut temuan BPK',
+  ev_windfall: 'Menkeu selaku BUN mengelola penerimaan, SAL, dan dana abadi',
+  ev_procurement: 'Menkeu menetapkan standar biaya dan spending review; pengadaan oleh K/L',
+  ev_global_slowdown: 'Menkeu mengatur kebijakan fiskal kontra-siklikal; moneter oleh BI',
+  ev_tariff: 'UU Kepabeanan: Menkeu menetapkan tarif bea masuk dan fasilitas kepabeanan',
+  ev_sbn_auction: 'UU SBN/SBSN: Menkeu menerbitkan dan mengelola utang negara',
+  ev_disaster: 'Menkeu mencairkan Belanja Cadangan/BA BUN; penanganan teknis oleh BNPB',
+  ev_pilkada: 'UU HKPD: Menkeu menetapkan formula dan penyaluran TKD',
+  ev_customs: 'UU Kepabeanan: Menkeu membina DJBC; penegakan hukum dengan aparat terkait',
+  ev_food: 'Menkeu menyediakan anggaran; kebijakan harga dan operasi pasar oleh Bapanas/Bulog',
+  ev_housing: 'Menkeu menetapkan kuota subsidi selisih bunga; pelaksanaan oleh PUPR dan BLU PPDPP',
+};
+EVENTS_POOL.forEach((e) => { e.auth = AUTH_BASIS[e.id] || 'Kewenangan Menteri Keuangan selaku pengelola fiskal'; });
+
+// ---- Diplomasi keuangan (kewenangan Menkeu dan jajaran) ----
+const DIPLOMACY = [
+  { id: 'roadshow', icon: '💼', title: 'Roadshow Investor SBN & Lembaga Pemeringkat', unit: 'Wamenkeu I • DJPPR', cool: 12, theory: 'Kredibilitas Fiskal & Investor Relations', effectText: 'Yield SBN −0,10; kepercayaan pasar +3.' },
+  { id: 'g20', icon: '🌐', title: 'Forum FMCBG G20 & Pertemuan Tahunan IMF–Bank Dunia', unit: 'Wamenkeu I • DJSEF', cool: 24, theory: 'Koordinasi Kebijakan Global & Spillover', effectText: 'Kepercayaan pasar +2, stabilisasi +2, Presiden +1.' },
+  { id: 'multilateral', icon: '🏦', title: 'Negosiasi Pinjaman Kebijakan Multilateral (ADB/Bank Dunia)', unit: 'DJPPR', cool: 24, theory: 'Pembiayaan Konsesional & Manajemen Utang', effectText: 'Pinjaman Rp 30 T (menambah utang & SAL), yield −0,05.' },
+  { id: 'pajakintl', icon: '📑', title: 'Kerja Sama Perpajakan Internasional (P3B, AEOI, Pilar 2)', unit: 'Wamenkeu II • DJP', cool: 24, theory: 'Basis Pajak Lintas Yurisdiksi & Profit Shifting', effectText: 'Tax ratio +0,04; kepercayaan pasar +2.' },
+  { id: 'asean', icon: '🤝', title: 'ASEAN+3 Finance Ministers & Kerja Sama Likuiditas (CMIM)', unit: 'DJSPSK', cool: 24, theory: 'Jaring Pengaman Keuangan Regional', effectText: 'Kurs menguat Rp 90, CAD +0,05, stabilisasi +2.' },
+];
+const EFFECT_TEXT = {
+  WAMENKEU1: 'Menambah efektivitas DJPPR, DJKN, DJSEF, DJSPSK', WAMENKEU2: 'Menambah efektivitas DJP dan DJBC', WAMENKEU3: 'Menambah efektivitas DJA, DJPb, DJPK, Setjen, Itjen, BTIIK, BPPK',
+  SETJEN: 'Koordinasi internal: mempercepat reformasi', DJSEF: 'Stabilisasi makro-fiskal', DJA: 'Efisiensi belanja operasional', DJP: 'Tax ratio dan kepatuhan',
+  DJBC: 'Penerimaan bea cukai dan tax ratio', DJPb: 'Fungsi alokasi (serapan dan penyaluran)', DJKN: 'PNBP dan pengelolaan BMN', DJPK: 'Fungsi alokasi dan TKD',
+  DJPPR: 'Yield SBN dan biaya utang', DJSPSK: 'Stabilisasi dan KSSK', ITJEN: 'Integritas dan tax morale', BTIIK: 'Tax ratio (data, CoreTax)', BPPK: 'Pertumbuhan kompetensi seluruh unit',
+};
+function inkOn(hex) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, bl = n & 255; return (0.299 * r + 0.587 * g + 0.114 * bl) > 150 ? '#030F29' : '#FFFFFF'; }
+
+// =====================================================================
+// STATE & UTILITAS
+// =====================================================================
+let state = null;
+let selectedBg = 'akademisi';
+let selectedScenario = 'normal';
+let activeTab = 'dashboard';
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function fmtNum(n, d = 2) { return Number(n).toFixed(d); }
+function fmtRpT(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID') + ' T'; }
+function signed(n, d = 2) { return (n > 0 ? '+' : '') + Number(n).toFixed(d); }
+function timeTag(st = state) { return `T${st.time.year}•Q${st.time.quarter}•M${st.time.week}`; }
+function addLog(text, type = 'info', st = state) {
+  st.logs.unshift({ time: timeTag(st), text, type });
+  if (st.logs.length > 40) st.logs.pop();
+}
+function recordTheory(name, desc, st = state) {
+  if (!st.theoriesPracticed.some((t) => t.name === name)) st.theoriesPracticed.unshift({ name, desc, time: timeTag(st) });
+}
+function showToast(message, variant = 'blue') {
+  const box = $('#toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast' + (variant === 'gold' ? ' gold' : '');
+  el.textContent = message;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 320); }, 3200);
+}
+function saveGame() { try { if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage tidak tersedia */ } }
+function loadSavedGame() { try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+function eselon(st, id) { return st.cabinet.find((u) => u.id === id); }
+// Kapasitas efektif = kapasitas pejabat + dukungan Wamen pengawas − dampak jabatan Plt
+function effCap(st, id) {
+  const u = eselon(st, id);
+  if (!u) return 70;
+  const w = st.cabinet.find((x) => x.kind === 'wamen' && x.oversees && x.oversees.includes(id));
+  return clamp(u.capacity + (w ? (w.capacity - 72) * 0.1 : 0) - (u.pending ? 6 : 0), 30, 100);
+}
+
+// =====================================================================
+// INISIALISASI STATE
+// =====================================================================
+function createInitialState(nama, nim, bg, scenario) {
+  const isGejolak = scenario === 'gejolak';
+  const isKonsol = scenario === 'konsolidasi';
+  const factions = FACTIONS_INIT.map((f) => ({
+    ...f,
+    support: clamp(f.support + (bg === 'akademisi' ? -3 : bg === 'praktisi' && f.pref === 'sosial' ? -5 : 0), 25, 85),
+  }));
+  const cabinet = CABINET_INIT.map((u) => ({ ...u, oversees: u.oversees ? [...u.oversees] : undefined, pending: null, capacity: clamp(u.capacity + (bg === 'teknokrat' && u.kind !== 'wamen' ? 6 : 0), 50, 95) }));
+  const st = {
+    meta: {
+      nama: nama || 'Dr. Pratama Nusantara, S.E., M.P.P.', nim: nim || 'D-IV MKN Semester 7', bg, scenario,
+      bgLabel: bg === 'akademisi' ? 'Guru Besar Fiskal' : bg === 'teknokrat' ? 'Teknokrat Karir Kemenkeu' : 'Ekonom Pasar Global',
+    },
+    time: { year: 1, quarter: 1, week: 1, totalWeeks: 1, finished: false },
+    endedEarly: false,
+    ap: 3, maxAp: 3,
+    macro: {
+      gdpNominal: 23500,
+      gdpGrowth: isGejolak ? 4.85 : isKonsol ? 4.95 : 5.10,
+      inflation: isGejolak ? 3.60 : 2.80,
+      fx: isGejolak ? 16450 : 15800,
+      biRate: isGejolak ? 6.25 : 6.00,
+      biStance: isGejolak ? 'Ketat (Hawkish)' : 'Netral-Ketat',
+      ksskAligned: true,
+      sbnYield: (isGejolak ? 7.15 : isKonsol ? 6.95 : 6.65) + (bg === 'praktisi' ? -0.25 : 0),
+      cad: isGejolak ? -1.95 : -1.15,
+      debtStock: isKonsol ? 10690 : 9210,
+      debtRatio: isKonsol ? 45.5 : 39.2,
+      taxRatio: isKonsol ? 10.10 : 10.40,
+      sal: isKonsol ? 210 : 320,
+      gini: 0.382, poverty: 9.0, bpkStatus: 'WTP',
+      deficitPct: isKonsol ? -2.86 : -2.38,
+      revenueRp: 2950, expenditureRp: 3510, interestRp: 525,
+    },
+    scores: {
+      marketTrust: clamp((isGejolak ? 66 : isKonsol ? 65 : 72) + (bg === 'akademisi' ? 6 : bg === 'praktisi' ? 8 : 0), 20, 95),
+      publicTrust: clamp(64 + (bg === 'teknokrat' ? 5 : 0), 20, 95),
+      presTrust: 75, presWarn: 0,
+      alokasi: 65, distribusi: 62, stabilisasi: isGejolak ? 60 : 68,
+      dpdSupport: false, consecutiveBreachQuarters: 0,
+    },
+    budget: {
+      ppn: 11.0, pph: 22.0, cukaiIdx: 100, taxAdmin: 'standard',
+      edu: 710, sos: 490, sub: isKonsol ? 420 : 370, inf: 470, tkd: 900,
+      targeting: 'pmt', debtMix: 'balanced', salUse: 0, opFixed: 45, invest: 25,
+    },
+    draftBudget: null,
+    programs: { gizi: false, perumahan: false, pangan: false, koperasi: false },
+    permBonus: { taxRatio: 0, pnbpRp: 0, subSaveRp: 0, opSaveRp: 0, yieldDelta: 0, gdpDelta: 0 },
+    rating: { idx: 2, outlook: 'Stabil', history: [] },
+    factions, cabinet, dipl: {},
+    reforms: REFORMS_CATALOG.map((r) => ({ ...r })),
+    inbox: [], usedEvents: [], regionalIssues: [], bills: [],
+    news: {
+      headline: 'Menteri Keuangan RI Resmi Dilantik, Pasar Menanti Arah Disiplin Fiskal',
+      sub: 'Pelaku pasar SBN, Bank Indonesia, dan Komisi XI DPR RI mencermati prioritas reformasi perpajakan serta kualitas belanja APBN Tahun 1.',
+    },
+    logs: [{ time: 'T1•Q1•M1', text: 'Pelantikan Menteri Keuangan RI. Masa jabatan 5 tahun (20 kuartal / 240 minggu) resmi dimulai.', type: 'info' }],
+    history: [],
+    theoriesPracticed: [{
+      name: 'Konstitusi Fiskal UUD 1945 (Pasal 18A, 23–23G, 31(4), 33–34)',
+      desc: 'Landasan legalitas APBN, pajak berdasarkan UU, batas pendidikan 20%, independensi BI, dan audit BPK.',
+      time: 'T1•Q1•M1',
+    }],
+  };
+  st.draftBudget = { ...st.budget };
+  recalculateAPBN(st, false);
+  st.history.push({ label: 'Awal', gdpGrowth: st.macro.gdpGrowth, deficitAbs: Math.abs(st.macro.deficitPct), taxRatio: st.macro.taxRatio, debtRatio: st.macro.debtRatio });
+  spawnWeeklyEvent(st);
+  spawnRegionalIssue(st);
+  spawnRegionalIssue(st);
+  st.bills.push({
+    id: 'bill_init_1', title: 'RUU Optimalisasi Penerimaan & Reformasi Administrasi Perpajakan',
+    desc: 'Payung hukum penguatan integrasi data perpajakan, ekstensifikasi basis pajak, dan fasilitas KITE IKM.',
+    type: 'reform', status: 'pending', theory: 'UUD 1945 Pasal 23A (Pajak diatur dengan UU)',
+    passEffect: { taxRatio: 0.25, marketTrust: 5, publicTrust: 2 },
+  });
+  return st;
+}
+
+// =====================================================================
+// MODEL EKONOMI & POSTUR APBN
+// =====================================================================
+function programCost(st) { return PROGRAMS.reduce((a, p) => a + (st.programs[p.id] ? p.cost : 0), 0); }
+
+function programMods(st) {
+  const m = { gdp: 0, infl: 0, gini: 0, poverty: 0, pub: 0, alok: 0, dist: 0, tax: 0, mkt: 0, cad: 0 };
+  if (st.programs.gizi) { m.poverty += 0.010; m.gini += 0.000018; m.pub += 0.04; m.dist += 4; }
+  if (st.programs.perumahan) { m.gdp += 0.04; m.alok += 3; m.poverty += 0.003; }
+  if (st.programs.pangan) { m.infl -= 0.15; m.alok += 3; m.cad += 0.002; }
+  if (st.programs.koperasi) { m.gdp += 0.05; m.tax += 0.0006; m.mkt -= 0.03; }
+  return m;
+}
+
+function computeProjection(st, b) {
+  const gdp = st.macro.gdpNominal;
+  const invest = b.invest == null ? 25 : b.invest;
+  const djpCap = effCap(st, 'DJP'), djbcCap = effCap(st, 'DJBC');
+  const moraleFactor = (st.scores.publicTrust - 60) * 0.008;
+  const adminBonus = b.taxAdmin === 'mto' ? 0.32 : b.taxAdmin === 'aggressive' ? 0.22 : 0;
+  const ppnEffect = (b.ppn - 11.0) * 0.28;
+  const pphEffect = (b.pph - 22.0) * 0.16;
+  const cukaiEffect = ((b.cukaiIdx - 100) / 10) * 0.06;
+  const capEffect = ((djpCap - 75) * 0.015) + ((djbcCap - 74) * 0.008) + ((effCap(st, 'BTIIK') - 75) * 0.004);
+  const projTaxRatio = clamp(st.macro.taxRatio + ppnEffect + pphEffect + cukaiEffect + adminBonus + capEffect + moraleFactor + st.permBonus.taxRatio, 7.5, 16.5);
+  const taxRevenue = gdp * (projTaxRatio / 100);
+  // Rincian penerimaan perpajakan (bobot disesuaikan instrumen, dinormalisasi ke total)
+  const w = { pph: 0.46 * (1 + (b.pph - 22) * 0.045), ppn: 0.34 * (b.ppn / 11), cukai: 0.10 * (b.cukaiIdx / 100), bea: 0.06 * (1 + (djbcCap - 74) * 0.004), lain: 0.04 };
+  const wSum = w.pph + w.ppn + w.cukai + w.bea + w.lain;
+  const taxParts = {}; Object.keys(w).forEach((k) => { taxParts[k] = taxRevenue * w[k] / wSum; });
+  const pnbpTotal = 490 * (gdp / 23500) + st.permBonus.pnbpRp + (invest - 25) * 0.06;
+  const hibah = 6 * (gdp / 23500);
+  const pnbp = pnbpTotal - hibah;
+  const pnbpSda = pnbp * 0.42, pnbpNon = pnbp * 0.58;
+  const totalRevenue = taxRevenue + pnbp + hibah;
+  const avgCoupon = clamp((st.macro.sbnYield - 0.9) / 100, 0.04, 0.11);
+  const interestRp = st.macro.debtStock * avgCoupon;
+  const subNet = Math.max(100, b.sub - st.permBonus.subSaveRp);
+  const opNet = Math.max(20, b.opFixed - st.permBonus.opSaveRp + (b.taxAdmin === 'mto' ? 12 : 0) - (effCap(st, 'DJA') - 75) * 0.4);
+  const progRp = programCost(st);
+  const bKL = b.edu + b.sos + b.inf + opNet + progRp;
+  const bNonKL = subNet + interestRp;
+  const bpp = bKL + bNonKL;
+  const totalExpenditure = bpp + b.tkd;
+  const deficitRp = totalRevenue - totalExpenditure;           // + surplus, − defisit
+  const deficitPct = (deficitRp / gdp) * 100;
+  const primaryBalanceRp = totalRevenue - (totalExpenditure - interestRp);
+  const eduPct = (b.edu / totalExpenditure) * 100;
+  // Pembiayaan: Utang neto + Investasi (−) + SAL = −(Surplus/Defisit)
+  const pembiayaanTotal = -deficitRp;
+  const utangNetoRp = -deficitRp + invest - b.salUse;
+  const mixTbl = { balanced: [0.69, 0.23, 0.08], domestic: [0.90, 0.07, 0.03], global: [0.60, 0.22, 0.18], green: [0.72, 0.18, 0.10] }[b.debtMix] || [0.69, 0.23, 0.08];
+  const sbnDom = utangNetoRp * mixTbl[0], sbnVal = utangNetoRp * mixTbl[1], pinjaman = utangNetoRp * mixTbl[2];
+  const sbnNeedRp = Math.max(0, utangNetoRp);
+  let mixYield = 0;
+  if (b.debtMix === 'global') mixYield = -0.25;
+  if (b.debtMix === 'green') mixYield = -0.15;
+  if (b.debtMix === 'domestic') mixYield = 0.10;
+  const riskPremium = (deficitPct < -3.0 ? (Math.abs(deficitPct) - 3.0) * 0.85 : 0) +
+    (st.macro.debtRatio > 50 ? (st.macro.debtRatio - 50) * 0.08 : 0) + ((70 - st.scores.marketTrust) * 0.02);
+  const estYield = clamp(st.macro.biRate + 0.55 + riskPremium + mixYield + st.permBonus.yieldDelta - (effCap(st, 'DJPPR') - 75) * 0.006, 4.5, 11.5);
+  return { gdp, projTaxRatio, taxRevenue, taxParts, pnbp, pnbpSda, pnbpNon, hibah, totalRevenue, interestRp, subNet, opNet, progRp, bKL, bNonKL, bpp, tkd: b.tkd, totalExpenditure,
+    deficitRp, deficitPct, primaryBalanceRp, eduPct, pembiayaanTotal, utangNetoRp, sbnDom, sbnVal, pinjaman, invest, salUse: b.salUse, sbnNeedRp, estYield };
+}
+
+function recalculateAPBN(st = state, updateYield = true) {
+  const p = computeProjection(st, st.budget);
+  st.macro.revenueRp = p.totalRevenue;
+  st.macro.expenditureRp = p.totalExpenditure;
+  st.macro.interestRp = p.interestRp;
+  st.macro.deficitPct = p.deficitPct;
+  if (updateYield) st.macro.sbnYield = (st.macro.sbnYield * 0.65) + (p.estYield * 0.35);
+  return p;
+}
+
+function getDprSupport(st = state) {
+  let total = 0, yes = 0;
+  st.factions.forEach((f) => { total += f.seats; if (f.support >= 52) yes += f.seats; });
+  if (st.scores.dpdSupport) yes = Math.min(total, yes + 18);
+  return { totalSeats: total, yesSeats: yes, seatPct: (yes / total) * 100 };
+}
+
+// =====================================================================
+// GENERATOR NOTA DINAS, ISU DAERAH & RUU APBN
+// =====================================================================
+function spawnWeeklyEvent(st) {
+  if (st.inbox.length >= 2) return;
+  let avail = EVENTS_POOL.filter((e) => !st.usedEvents.includes(e.id));
+  if (avail.length === 0) { st.usedEvents = []; avail = [...EVENTS_POOL]; }
+  const w = avail.map((e) => 1 + (st.meta.scenario === 'gejolak' && e.cat === 'global' ? 1.2 : 0) + (st.meta.scenario === 'konsolidasi' && (e.cat === 'domestic' || e.cat === 'integrity') ? 0.6 : 0));
+  let r = Math.random() * w.reduce((a, b) => a + b, 0), idx = 0;
+  for (; idx < w.length - 1; idx++) { r -= w[idx]; if (r <= 0) break; }
+  const chosen = avail[idx];
+  st.usedEvents.push(chosen.id);
+  st.inbox.push({ ...chosen, uid: chosen.id + '_' + st.time.totalWeeks, urgent: st.time.week % 3 === 0 || st.inbox.length === 0 });
+}
+
+function spawnRegionalIssue(st) {
+  if (st.regionalIssues.length >= 4) return;
+  const active = st.regionalIssues.map((i) => i.title);
+  const cands = REGIONAL_ISSUES_POOL.filter((i) => !active.includes(i.title));
+  if (!cands.length) return;
+  const p = cands[Math.floor(Math.random() * cands.length)];
+  st.regionalIssues.push({ ...p, uid: 'reg_' + st.time.totalWeeks + '_' + Math.floor(Math.random() * 999), assignedUnit: null, weeksLeft: 0, status: 'open', level: 0, nextLevel: 1, actor: null });
+}
+
+function spawnAnnualRAPBNBill(st) {
+  const next = st.time.year + 1;
+  if (next > 5 || st.bills.some((b) => b.id === `rapbn_y${next}`)) return;
+  st.bills.push({
+    id: `rapbn_y${next}`, title: `RUU APBN Tahun Anggaran Ke-${next}`, type: 'rapbn', status: 'pending',
+    desc: `Pengesahan postur APBN Tahun Ke-${next} bersama Banggar DPR RI. Pasal 23 Ayat (3) UUD 1945: jika DPR menolak, pemerintah menjalankan APBN tahun sebelumnya.`,
+    theory: 'UUD 1945 Pasal 23 Ayat (1)–(3) & Siklus APBN',
+    passEffect: { marketTrust: 6, presTrust: 6, alokasi: 4 },
+  });
+  showToast(`RUU APBN Tahun Ke-${next} masuk DPR RI. Lobi fraksi sebelum akhir Q4.`, 'gold');
+  addLog(`RUU APBN Tahun Ke-${next} disampaikan ke DPR RI untuk pembahasan Banggar.`, 'important', st);
+}
+
+// =====================================================================
+// AKSI PENGGUNA
+// =====================================================================
+function needAP(n = 1) {
+  if (state.ap < n) { showToast(n > 1 ? `Butuh ${n} Poin Aksi. Klik Lanjut Minggu.` : 'Poin Aksi minggu ini habis. Klik Lanjut Minggu.', 'gold'); return false; }
+  return true;
+}
+
+function resolveInboxOption(uid, optIndex) {
+  const idx = state.inbox.findIndex((i) => i.uid === uid);
+  if (idx === -1) return;
+  const ev = state.inbox[idx], opt = ev.options[optIndex], ef = opt.effects || {};
+  const S = state.scores, M = state.macro, B = state.budget;
+  if (ef.subAdj) B.sub = clamp(B.sub + ef.subAdj, 150, 650);
+  if (ef.sosAdj) B.sos = clamp(B.sos + ef.sosAdj, 300, 750);
+  if (ef.infAdj) B.inf = clamp(B.inf + ef.infAdj, 250, 750);
+  if (ef.tkdAdj) B.tkd = clamp(B.tkd + ef.tkdAdj, 700, 1150);
+  if (ef.pphDelta) B.pph = clamp(B.pph + ef.pphDelta, 18, 26);
+  if (ef.inflation) M.inflation = clamp(M.inflation + ef.inflation, 1.0, 12.0);
+  if (ef.gdpGrowth) M.gdpGrowth = clamp(M.gdpGrowth + ef.gdpGrowth, -2.0, 8.5);
+  if (ef.taxRatio) M.taxRatio = clamp(M.taxRatio + ef.taxRatio, 7.5, 16.5);
+  if (ef.yieldDelta) M.sbnYield = clamp(M.sbnYield + ef.yieldDelta, 4.5, 12.0);
+  if (ef.fxDelta) M.fx = clamp(M.fx + ef.fxDelta, 13500, 21000);
+  if (ef.cad) M.cad = clamp(M.cad + ef.cad, -5.0, 2.5);
+  if (ef.sal) M.sal = clamp(M.sal + ef.sal, 0, 800);
+  if (ef.gini) M.gini = clamp(M.gini + ef.gini, 0.300, 0.460);
+  if (ef.poverty) M.poverty = clamp(M.poverty + ef.poverty, 4.0, 16.0);
+  if (ef.bpkStatus) M.bpkStatus = ef.bpkStatus;
+  if (typeof ef.ksskAligned === 'boolean') M.ksskAligned = ef.ksskAligned;
+  if (ef.marketTrust) S.marketTrust = clamp(S.marketTrust + ef.marketTrust, 5, 100);
+  if (ef.publicTrust) S.publicTrust = clamp(S.publicTrust + ef.publicTrust, 5, 100);
+  if (ef.presTrust) S.presTrust = clamp(S.presTrust + ef.presTrust, 5, 100);
+  if (ef.alokasi) S.alokasi = clamp(S.alokasi + ef.alokasi, 10, 100);
+  if (ef.distribusi) S.distribusi = clamp(S.distribusi + ef.distribusi, 10, 100);
+  if (ef.stabilisasi) S.stabilisasi = clamp(S.stabilisasi + ef.stabilisasi, 10, 100);
+  if (ef.dprAll) state.factions.forEach((f) => { f.support = clamp(f.support + ef.dprAll, 15, 95); });
+  if (ef.eselonBoost) { const u = eselon(state, ef.eselonBoost.unit); if (u) u.capacity = clamp(u.capacity + ef.eselonBoost.val, 40, 100); }
+  state.draftBudget = { ...state.budget };
+  recalculateAPBN(state, true);
+  if (opt.news) state.news = { headline: opt.news, sub: `Keputusan Menkeu terkait "${ev.title}" (${ev.theory}).` };
+  recordTheory(ev.theory, `Dipraktikkan melalui keputusan: "${opt.label}" pada kasus ${ev.title}.`);
+  addLog(`Disposisi "${ev.title}": ${opt.label}.`, 'action');
+  state.inbox.splice(idx, 1);
+  showToast('Disposisi kebijakan dieksekusi.');
+  saveGame(); renderAll();
+}
+
+function applyDraftAPBN() {
+  if (!needAP()) return;
+  const d = state.draftBudget, proj = computeProjection(state, d), old = state.budget, S = state.scores;
+  const taxChanged = d.ppn !== old.ppn || d.pph !== old.pph;
+  state.ap -= 1;
+  state.budget = { ...d };
+  if (d.ppn > old.ppn) { S.publicTrust = clamp(S.publicTrust - (d.ppn - old.ppn) * 4, 10, 100); state.macro.inflation = clamp(state.macro.inflation + (d.ppn - old.ppn) * 0.25, 1, 12); }
+  else if (d.ppn < old.ppn) S.publicTrust = clamp(S.publicTrust + (old.ppn - d.ppn) * 3, 10, 100);
+  if (d.taxAdmin === 'mto') recordTheory('Tax Administration vs. Tax Rates (Basri et al., 2019)', 'Penguatan KPP Madya (MTO) meningkatkan kepatuhan pajak korporasi secara efektif.');
+  else if (d.taxAdmin === 'aggressive') { S.publicTrust = clamp(S.publicTrust - 4, 10, 100); S.marketTrust = clamp(S.marketTrust - 2, 10, 100); }
+  if (d.targeting === 'self' && old.targeting !== 'self') {
+    recordTheory('Self-Targeting PKH (Alatas et al.)', 'Kombinasi pendaftaran aktif dan verifikasi PMT meningkatkan ketepatan sasaran bansos.');
+    S.distribusi = clamp(S.distribusi + 3, 10, 100);
+  }
+  if (proj.eduPct < 20.0) {
+    S.publicTrust = clamp(S.publicTrust - 6, 10, 100);
+    state.factions.forEach((f) => { f.support = clamp(f.support - 4, 15, 95); });
+    showToast('Peringatan konstitusi: alokasi pendidikan < 20% (Pasal 31 Ayat 4 UUD 1945).', 'gold');
+  } else if (proj.deficitPct < -3.0) {
+    S.marketTrust = clamp(S.marketTrust - 7, 10, 100);
+    showToast('Peringatan UU 17/2003: proyeksi defisit melampaui 3,0% PDB.', 'gold');
+  } else showToast('Postur APBN dan instrumen fiskal diterapkan.');
+  if (taxChanged && !state.bills.some((b) => b.id === 'bill_tax_rev_' + state.time.year)) {
+    state.bills.push({
+      id: 'bill_tax_rev_' + state.time.year, type: 'tax', status: 'pending',
+      title: `RUU Perubahan Tarif Perpajakan (PPN ${d.ppn}% / PPh ${d.pph}%)`,
+      desc: 'Sesuai Pasal 23A UUD 1945, perubahan tarif pajak yang bersifat memaksa harus mendapat persetujuan DPR RI.',
+      theory: 'Pasal 23A UUD 1945 (Pajak berdasarkan UU)', passEffect: { taxRatio: 0.12, marketTrust: 3 },
+    });
+    addLog('Revisi tarif pajak diajukan ke DPR RI sesuai Pasal 23A UUD 1945.', 'important');
+  }
+  recalculateAPBN(state, true);
+  addLog(`Pembaruan postur APBN: defisit ${fmtNum(state.macro.deficitPct)}% PDB, pendidikan ${fmtNum(proj.eduPct, 1)}%.`, 'action');
+  saveGame(); renderAll();
+}
+
+function toggleProgram(id) {
+  const p = PROGRAMS.find((x) => x.id === id);
+  if (!p || !needAP()) return;
+  state.ap -= 1;
+  state.programs[id] = !state.programs[id];
+  if (state.programs[id]) {
+    recordTheory(p.theory, `Akselerasi "${p.title}" diaktifkan dengan tambahan belanja ${fmtRpT(p.cost)}/tahun.`);
+    addLog(`Program akselerasi diaktifkan: ${p.title} (+${fmtRpT(p.cost)}/thn).`, 'important');
+    showToast(`${p.title}: akselerasi aktif.`);
+  } else {
+    addLog(`Program akselerasi dihentikan: ${p.title}. Presiden dan fraksi pendukung kecewa.`, 'warn');
+    state.scores.presTrust = clamp(state.scores.presTrust - 2, 5, 100);
+    state.factions.forEach((f) => { if (f.pref === 'sosial') f.support = clamp(f.support - 2, 15, 98); });
+    showToast(`${p.title}: akselerasi dihentikan.`, 'gold');
+  }
+  recalculateAPBN(state, true);
+  saveGame(); renderAll();
+}
+
+function lobbyFaction(factionId, strategy) {
+  if (!needAP()) return;
+  const f = state.factions.find((x) => x.id === factionId);
+  if (!f) return;
+  state.ap -= 1;
+  let gain = 6, note = '';
+  if (strategy === 'teknokratis') { gain = f.pref === 'disiplin' ? 12 : f.pref === 'bisnis' ? 9 : 6; note = 'paparan kajian fiskal DJSEF/BKF'; }
+  else if (strategy === 'daerah') { gain = f.pref === 'daerah' ? 13 : f.pref === 'infra' ? 10 : 6; state.macro.sal = clamp(state.macro.sal - 8, 0, 800); note = 'komitmen DAK Fisik & TKD'; }
+  else { gain = f.pref === 'sosial' ? 13 : 7; state.scores.distribusi = clamp(state.scores.distribusi + 1, 10, 100); note = 'dialog perlindungan daya beli & UMKM'; }
+  f.support = clamp(f.support + gain, 15, 98);
+  addLog(`Lobi ${f.name} (${note}): dukungan +${gain}% menjadi ${Math.round(f.support)}%.`, 'action');
+  showToast(`Lobi ${f.code} berhasil (+${gain}% dukungan).`);
+  saveGame(); renderAll();
+}
+
+function consultDPD() {
+  if (!needAP()) return;
+  if (state.scores.dpdSupport) { showToast('Pertimbangan DPD RI sudah diperoleh tahun ini.', 'gold'); return; }
+  state.ap -= 1;
+  state.scores.dpdSupport = true;
+  state.factions.forEach((f) => { if (f.pref === 'daerah' || f.pref === 'infra') f.support = clamp(f.support + 5, 15, 98); });
+  recordTheory('Pertimbangan DPD RI (UUD 1945 Pasal 22D & 23)', 'Melibatkan DPD RI dalam perimbangan keuangan pusat-daerah dan pertimbangan RAPBN.');
+  addLog('Konsultasi resmi bersama DPD RI selesai (+18 kursi setara dukungan daerah).', 'action');
+  showToast('Pertimbangan DPD RI diperoleh.', 'gold');
+  saveGame(); renderAll();
+}
+
+function tallyBill(bill) {
+  let yes = 0;
+  const breakdown = state.factions.map((f) => {
+    const votedYes = f.support >= (bill.type === 'rapbn' ? 50 : 53);
+    if (votedYes) yes += f.seats;
+    return { ...f, votedYes };
+  });
+  if (state.scores.dpdSupport) yes = Math.min(580, yes + 18);
+  return { yes, passed: yes >= 291, breakdown };
+}
+
+function applyBillOutcome(bill, res) {
+  const S = state.scores;
+  if (res.passed) {
+    const ef = bill.passEffect || {};
+    if (ef.taxRatio) state.macro.taxRatio = clamp(state.macro.taxRatio + ef.taxRatio, 7.5, 16.5);
+    if (ef.marketTrust) S.marketTrust = clamp(S.marketTrust + ef.marketTrust, 5, 100);
+    if (ef.publicTrust) S.publicTrust = clamp(S.publicTrust + ef.publicTrust, 5, 100);
+    if (ef.presTrust) S.presTrust = clamp(S.presTrust + ef.presTrust, 5, 100);
+    if (ef.alokasi) S.alokasi = clamp(S.alokasi + ef.alokasi, 10, 100);
+    recordTheory(bill.theory, `RUU "${bill.title}" disahkan DPR RI.`);
+    addLog(`DISAHKAN DPR RI (${res.yes}/580 kursi): ${bill.title}.`, 'success');
+    return `Disahkan (${res.yes}/580): ${bill.title}`;
+  }
+  S.marketTrust = clamp(S.marketTrust - 8, 5, 100);
+  S.presTrust = clamp(S.presTrust - 8, 5, 100);
+  if (bill.type === 'rapbn') recordTheory('Deadlock APBN (Pasal 23 Ayat 3 UUD 1945)', 'Jika DPR tidak menyetujui RAPBN, Pemerintah menjalankan APBN tahun anggaran sebelumnya.');
+  addLog(`DITOLAK DPR RI (${res.yes}/580 kursi): ${bill.title}.${bill.type === 'rapbn' ? ' Berlaku Pasal 23 Ayat (3) UUD 1945.' : ''}`, 'warn');
+  return `Ditolak (${res.yes}/580): ${bill.title}${bill.type === 'rapbn' ? ' — berlaku APBN tahun sebelumnya' : ''}`;
+}
+
+function voteBill(billId) {
+  const idx = state.bills.findIndex((b) => b.id === billId);
+  if (idx === -1) return;
+  const bill = state.bills[idx], res = tallyBill(bill);
+  applyBillOutcome(bill, res);
+  state.bills.splice(idx, 1);
+  recalculateAPBN(state, true);
+  saveGame(); renderAll();
+  const rows = res.breakdown.map((f) => `
+    <div class="rule"><span><i class="sw" style="background:${f.color}"></i>${f.name} <span class="mono small">(${f.seats})</span></span>
+    <span class="tag ${f.votedYes ? 'ok' : ''}">${f.votedYes ? 'Setuju' : 'Menolak'}</span></div>`).join('');
+  openModal({
+    kicker: 'Hasil Rapat Paripurna DPR RI',
+    title: res.passed ? `Disetujui: ${bill.title}` : `Ditolak: ${bill.title}`,
+    bodyHtml: `
+      <div class="stat ${res.passed ? 'blue' : 'gold'} row between">
+        <div><small style="color:inherit;opacity:.8">Perolehan suara paripurna</small><b class="mono" style="font-size:24px">${res.yes} / 580 kursi</b></div>
+        <span class="tag ${res.passed ? '' : 'gold'}">${res.passed ? '✓ Mayoritas (≥291)' : '⚠ Belum mayoritas'}</span>
+      </div>
+      <p class="sub">${res.passed ? 'Rancangan kebijakan keuangan negara resmi disahkan sebagai landasan hukum pelaksanaan fiskal.'
+        : bill.type === 'rapbn' ? 'Sesuai <b>Pasal 23 Ayat (3) UUD 1945</b>, karena DPR tidak menyetujui RAPBN, Pemerintah menjalankan pagu APBN tahun sebelumnya.'
+        : 'Rancangan ditolak mayoritas fraksi. Lakukan dialog teknokratis dengan Komisi XI sebelum pengajuan berikutnya.'}</p>
+      <div class="card"><div class="h3">Rincian sikap fraksi</div>${rows}</div>`,
+    footerHtml: `<button class="btn btn-blue" data-act="close">Tutup & Lanjutkan</button>`,
+  });
+}
+
+// Eskalasi masalah daerah: ① Kepala Kantor Wilayah → ② Dirjen terkait → ③ Menteri Keuangan
+function assignKanwil(issueUid, unitId) {
+  const issue = state.regionalIssues.find((i) => i.uid === issueUid);
+  if (!issue || issue.status !== 'open' || issue.nextLevel !== 1) return;
+  if (!needAP()) return;
+  state.ap -= 1;
+  const ok = unitId === issue.correctUnit;
+  issue.level = 1; issue.status = 'in_progress'; issue.assignedUnit = unitId; issue.actor = `Kakanwil ${unitId}`;
+  issue.weeksLeft = ok ? (effCap(state, unitId) >= 82 ? 2 : 3) : 4;
+  issue.isCorrectAssign = ok;
+  if (ok) { showToast(`Kakanwil ${unitId} ditugaskan ke ${issue.region} (${issue.weeksLeft} minggu).`); addLog(`Menugaskan Kakanwil ${unitId} menangani "${issue.title}" di ${issue.region}.`, 'action'); }
+  else { showToast(`Isu ini kewenangan Kakanwil ${issue.correctUnit}, bukan ${unitId}. Peluang berhasil kecil.`, 'gold'); addLog(`Penugasan lintas kewenangan: Kakanwil ${unitId} menangani isu ${issue.correctUnit} di ${issue.region}.`, 'warn'); }
+  saveGame(); renderAll();
+}
+
+function escalateIssue(issueUid) {
+  const issue = state.regionalIssues.find((i) => i.uid === issueUid);
+  if (!issue || issue.status !== 'open' || issue.nextLevel < 2) return;
+  const lvl = issue.nextLevel, cost = lvl === 3 ? 2 : 1;
+  if (!needAP(cost)) return;
+  state.ap -= cost;
+  issue.level = lvl; issue.status = 'in_progress'; issue.isCorrectAssign = true;
+  if (lvl === 2) {
+    issue.assignedUnit = issue.correctUnit; issue.actor = `Dirjen ${issue.correctUnit}`;
+    issue.weeksLeft = effCap(state, issue.correctUnit) >= 82 ? 1 : 2;
+    addLog(`Eskalasi ke Direktur Jenderal ${issue.correctUnit}: "${issue.title}" (${issue.region}).`, 'action');
+    showToast(`Dirjen ${issue.correctUnit} mengambil alih penyelesaian.`);
+  } else {
+    issue.assignedUnit = 'Menkeu'; issue.actor = 'Menteri Keuangan'; issue.weeksLeft = 1;
+    state.scores.presTrust = clamp(state.scores.presTrust + 1, 5, 100);
+    recordTheory('Eskalasi Hierarkis & Principal–Agent dalam Birokrasi Fiskal', 'Menkeu turun langsung ketika Kakanwil dan Dirjen belum menuntaskan masalah, dengan biaya Poin Aksi tertinggi.');
+    addLog(`Menteri Keuangan turun tangan langsung: "${issue.title}" (${issue.region}).`, 'important');
+    showToast('Menteri Keuangan menetapkan keputusan penyelesaian.', 'gold');
+  }
+  saveGame(); renderAll();
+}
+
+function boostOfficial(unitId) {
+  const u = eselon(state, unitId);
+  if (!u || !needAP()) return;
+  state.ap -= 1;
+  const add = u.kind === 'wamen' ? 4 : 5;
+  u.capacity = clamp(u.capacity + add, 40, 100);
+  u.integrity = clamp(u.integrity + 3, 40, 100);
+  state.macro.sal = clamp(state.macro.sal - 3, 0, 800);
+  addLog(`Arahan Menkeu & penguatan ${u.post}: kapasitas ${Math.round(u.capacity)}%, integritas ${Math.round(u.integrity)}%.`, 'action');
+  showToast(`${u.short} diperkuat (+${add} kapasitas, +3 integritas).`);
+  saveGame(); renderAll();
+}
+
+// Menkeu hanya mengusulkan; penetapan Dirjen/Kepala Badan melalui proses TPA dan Keputusan Presiden
+function proposeReplace(unitId) {
+  const u = eselon(state, unitId);
+  if (!u || u.kind === 'wamen' || u.pending) return;
+  if (state.scores.presTrust < 35) { showToast('Usulan ditolak: kepercayaan Presiden terlalu rendah untuk proses Keppres.', 'gold'); return; }
+  if (!needAP(2)) return;
+  state.ap -= 2;
+  u.pending = { weeks: 4 };
+  recordTheory('Merit System & Pengisian Jabatan Pimpinan Tinggi (UU ASN)', 'Menkeu mengusulkan pejabat pengganti; penetapan melalui Tim Penilai Akhir dan Keputusan Presiden.');
+  addLog(`Usulan pergantian ${u.post} diajukan ke Presiden (Plt ditunjuk selama proses).`, 'important');
+  showToast(`Usulan pergantian ${u.short} diajukan. Proses 4 minggu.`);
+  saveGame(); renderAll();
+}
+
+function doDiplomacy(id) {
+  const d = DIPLOMACY.find((x) => x.id === id);
+  if (!d) return;
+  const until = state.dipl[id] || 0;
+  if (until > state.time.totalWeeks) { showToast(`${d.title} masih dalam masa jeda (${until - state.time.totalWeeks} minggu).`, 'gold'); return; }
+  if (!needAP()) return;
+  state.ap -= 1;
+  state.dipl[id] = state.time.totalWeeks + d.cool;
+  const M = state.macro, S = state.scores, P = state.permBonus;
+  if (id === 'roadshow') { M.sbnYield = clamp(M.sbnYield - 0.10, 4.5, 12); S.marketTrust = clamp(S.marketTrust + 3, 5, 100); }
+  if (id === 'g20') { S.marketTrust = clamp(S.marketTrust + 2, 5, 100); S.stabilisasi = clamp(S.stabilisasi + 2, 10, 100); S.presTrust = clamp(S.presTrust + 1, 5, 100); }
+  if (id === 'multilateral') { M.debtStock += 30; M.sal = clamp(M.sal + 30, 0, 800); P.yieldDelta -= 0.05; S.marketTrust = clamp(S.marketTrust + 1, 5, 100); }
+  if (id === 'pajakintl') { M.taxRatio = clamp(M.taxRatio + 0.04, 7.5, 16.5); S.marketTrust = clamp(S.marketTrust + 2, 5, 100); }
+  if (id === 'asean') { M.fx = clamp(M.fx - 90, 13500, 21000); M.cad = clamp(M.cad + 0.05, -5, 2.5); S.stabilisasi = clamp(S.stabilisasi + 2, 10, 100); }
+  recordTheory(d.theory, `Diplomasi keuangan: ${d.title}.`);
+  addLog(`Diplomasi keuangan: ${d.title} (${d.effectText})`, 'action');
+  showToast(`${d.title}: selesai.`, 'gold');
+  recalculateAPBN(state, true);
+  saveGame(); renderAll();
+}
+
+function startReform(refId) {
+  const ref = state.reforms.find((r) => r.id === refId);
+  if (!ref || ref.done || ref.active) return;
+  if (!needAP(ref.apCost)) return;
+  state.ap -= ref.apCost;
+  ref.active = true; ref.progress = 0;
+  addLog(`Meluncurkan reformasi struktural: ${ref.title} (${ref.weeksTotal} minggu).`, 'important');
+  showToast(`Reformasi "${ref.title}" dimulai.`);
+  saveGame(); renderAll();
+}
+
+function holdKSSK() {
+  if (!needAP()) return;
+  state.ap -= 1;
+  const M = state.macro, S = state.scores;
+  M.ksskAligned = true;
+  M.sbnYield = clamp(M.sbnYield - 0.12, 4.5, 11.5);
+  M.fx = clamp(M.fx - 110, 13500, 21000);
+  S.marketTrust = clamp(S.marketTrust + 4, 5, 100);
+  S.stabilisasi = clamp(S.stabilisasi + 3, 10, 100);
+  recordTheory('Koordinasi KSSK & Fiskal–Moneter (Pasal 23D UUD 1945 & Leeper)', 'Sinkronisasi Kemenkeu dan Bank Indonesia menjaga stabilitas yield SBN dan nilai tukar.');
+  addLog('Rapat koordinasi KSSK bersama Gubernur BI & OJK: bauran kebijakan fiskal-moneter selaras.', 'action');
+  showToast('Rapat KSSK: yield SBN −12 bps, rupiah menguat.');
+  saveGame(); renderAll();
+}
+
+// =====================================================================
+// MESIN WAKTU: MINGGU → KUARTAL → TAHUN (RATING) → AKHIR 5 TAHUN
+// =====================================================================
+function applyReformCompletion(ref) {
+  const P = state.permBonus, S = state.scores, M = state.macro;
+  switch (ref.id) {
+    case 'ref_mto': P.taxRatio += 0.45; S.marketTrust = clamp(S.marketTrust + 5, 5, 100); break;
+    case 'ref_coretax': P.taxRatio += 0.55; eselon(state, 'DJP').capacity = clamp(eselon(state, 'DJP').capacity + 8, 40, 100); break;
+    case 'ref_subsidy': P.subSaveRp += 65; M.gini = clamp(M.gini - 0.008, 0.300, 0.450); M.poverty = clamp(M.poverty - 0.4, 4.0, 15.0); S.distribusi = clamp(S.distribusi + 8, 10, 100); break;
+    case 'ref_taxmorale': S.publicTrust = clamp(S.publicTrust + 10, 5, 100); P.taxRatio += 0.20; M.bpkStatus = 'WTP'; break;
+    case 'ref_tkd': P.gdpDelta += 0.25; S.alokasi = clamp(S.alokasi + 8, 10, 100); state.factions.forEach((f) => { if (f.pref === 'daerah') f.support = clamp(f.support + 8, 15, 98); }); break;
+    case 'ref_green': P.yieldDelta -= 0.20; P.taxRatio += 0.18; S.marketTrust = clamp(S.marketTrust + 8, 5, 100); break;
+    case 'ref_bmn': P.pnbpRp += 45; eselon(state, 'DJKN').capacity = clamp(eselon(state, 'DJKN').capacity + 8, 40, 100); S.alokasi = clamp(S.alokasi + 6, 10, 100); break;
+    case 'ref_spending': P.opSaveRp += 35; M.sal = clamp(M.sal + 30, 0, 800); S.marketTrust = clamp(S.marketTrust + 5, 5, 100); break;
+    default: break;
+  }
+  recordTheory(ref.theory, `Reformasi "${ref.title}" selesai diimplementasikan.`);
+  addLog(`REFORMASI SELESAI: ${ref.title} — ${ref.effectText}`, 'success');
+  showToast(`Reformasi "${ref.title}" selesai dan aktif permanen.`, 'gold');
+  recalculateAPBN(state, true);
+}
+
+function ratingReview(st, proj) {
+  const m = st.macro;
+  let score = 50;
+  score += clamp((60 - m.debtRatio) * 0.6, -10, 14);
+  score += proj.deficitPct >= -3.0 ? (3 + proj.deficitPct) * 3 : -15;
+  score += (proj.projTaxRatio - 10) * 3;
+  score += (st.scores.marketTrust - 65) * 0.35;
+  score += (st.scores.stabilisasi - 65) * 0.25;
+  score += (m.gdpGrowth - 5) * 4;
+  score += m.ksskAligned ? 3 : -6;
+  score = Math.round(clamp(score, 0, 100));
+  let change = 0;
+  if (score >= 78 && st.rating.idx < RATINGS.length - 1) change = 1;
+  else if (score <= 58 && st.rating.idx > 0) change = -1;
+  st.rating.idx += change;
+  st.rating.outlook = score >= 75 ? 'Positif' : score >= 62 ? 'Stabil' : 'Negatif';
+  if (change > 0) { st.permBonus.yieldDelta -= 0.15; st.scores.marketTrust = clamp(st.scores.marketTrust + 6, 5, 100); st.scores.presTrust = clamp(st.scores.presTrust + 3, 5, 100); }
+  if (change < 0) { st.permBonus.yieldDelta += 0.25; st.scores.marketTrust = clamp(st.scores.marketTrust - 8, 5, 100); st.scores.presTrust = clamp(st.scores.presTrust - 4, 5, 100); }
+  const info = { year: st.time.year, score, change, rating: RATINGS[st.rating.idx], outlook: st.rating.outlook };
+  st.rating.history.push(info);
+  addLog(`Tinjauan peringkat kredit Tahun ${info.year}: ${info.rating} (${info.outlook}), skor ${score}${change > 0 ? ', naik peringkat' : change < 0 ? ', turun peringkat' : ''}.`, change < 0 ? 'warn' : 'important', st);
+  recordTheory('Kredibilitas Fiskal & Peringkat Kredit (Rating Agency Review)', 'Rasio utang, defisit, rasio pajak, dan stabilitas kebijakan menentukan premi risiko SBN.', st);
+  return info;
+}
+
+function presidentReview(st, proj, notes) {
+  const funded = PROGRAMS.filter((p) => st.programs[p.id]).length;
+  let d = funded * 1.2;
+  d += proj.deficitPct >= -3.0 ? 1 : -3;
+  d += st.macro.gdpGrowth >= 5 ? 1 : -1;
+  d += st.scores.publicTrust >= 60 ? 0.5 : -0.5;
+  st.scores.presTrust = clamp(st.scores.presTrust + d, 5, 100);
+  notes.push(`Evaluasi Presiden: kepercayaan ${signed(d, 1)} poin (program akselerasi aktif: ${funded}).`);
+}
+
+// mengembalikan 'end' | 'warn' | null
+function presidentLimitCheck(st) {
+  if (st.scores.presTrust > 14) return null;
+  st.scores.presWarn += 1;
+  if (st.scores.presWarn >= 2) { st.time.finished = true; st.endedEarly = true; return 'end'; }
+  st.scores.presTrust = 28;
+  addLog('Peringatan keras Presiden: perbaiki disiplin fiskal dan dukungan DPR dalam dua kuartal.', 'warn', st);
+  return 'warn';
+}
+
+function advanceOneWeek(silentBatch = false) {
+  if (state.time.finished) return { stopBatch: true };
+  if (!silentBatch && state.inbox.some((e) => e.urgent)) {
+    showToast('Selesaikan dahulu nota dinas wajib di Meja Kerja.', 'gold');
+    switchTab('dashboard');
+    return { stopBatch: true };
+  }
+  const S = state.scores, M = state.macro;
+
+  // 1. Isu daerah: Kakanwil → Dirjen → Menkeu
+  for (let i = state.regionalIssues.length - 1; i >= 0; i--) {
+    const iss = state.regionalIssues[i];
+    if (iss.status === 'open') {
+      const p = iss.penaltyWeekly;
+      if (p.taxRatio) M.taxRatio = clamp(M.taxRatio + p.taxRatio, 7.5, 16.5);
+      if (p.publicTrust) S.publicTrust = clamp(S.publicTrust + p.publicTrust, 5, 100);
+      if (p.marketTrust) S.marketTrust = clamp(S.marketTrust + p.marketTrust, 5, 100);
+      if (p.gdpGrowth) M.gdpGrowth = clamp(M.gdpGrowth + p.gdpGrowth, -2, 8.5);
+      if (p.alokasi) S.alokasi = clamp(S.alokasi + p.alokasi, 10, 100);
+      if (p.distribusi) S.distribusi = clamp(S.distribusi + p.distribusi, 10, 100);
+      if (p.cad) M.cad = clamp(M.cad + p.cad, -5, 2.5);
+    } else if (iss.status === 'in_progress') {
+      iss.weeksLeft -= 1;
+      if (iss.weeksLeft <= 0) {
+        const lvl = iss.level, sev = iss.severity === 'Tinggi' ? 0.12 : 0;
+        let success, mult = 1;
+        if (lvl === 3) { success = true; mult = 0.9; }
+        else if (lvl === 2) { success = Math.random() < clamp(0.65 + effCap(state, iss.correctUnit) / 300 - sev / 2, 0.6, 0.95); }
+        else { success = Math.random() < (iss.isCorrectAssign ? clamp(0.5 + effCap(state, iss.assignedUnit) / 250 - sev, 0.35, 0.9) : 0.2); mult = iss.isCorrectAssign ? 1 : 0.5; }
+        if (success) {
+          const rw = iss.reward;
+          if (rw.taxRatio) M.taxRatio = clamp(M.taxRatio + rw.taxRatio * mult, 7.5, 16.5);
+          if (rw.publicTrust) S.publicTrust = clamp(S.publicTrust + rw.publicTrust * mult, 5, 100);
+          if (rw.marketTrust) S.marketTrust = clamp(S.marketTrust + rw.marketTrust * mult, 5, 100);
+          if (rw.gdpGrowth) M.gdpGrowth = clamp(M.gdpGrowth + rw.gdpGrowth * mult, -2, 8.5);
+          if (rw.alokasi) S.alokasi = clamp(S.alokasi + rw.alokasi * mult, 10, 100);
+          if (rw.distribusi) S.distribusi = clamp(S.distribusi + rw.distribusi * mult, 10, 100);
+          if (rw.cad) M.cad = clamp(M.cad + rw.cad * mult, -5, 2.5);
+          if (rw.sal) M.sal = clamp(M.sal + rw.sal * mult, 0, 800);
+          if (rw.dprBoost) state.factions.forEach((f) => { f.support = clamp(f.support + rw.dprBoost * mult, 15, 98); });
+          recordTheory(iss.theory, `Terselesaikan oleh ${iss.actor} di wilayah ${iss.region}.`);
+          addLog(`${iss.actor} menyelesaikan "${iss.title}" (${iss.region}).`, 'success');
+          state.regionalIssues.splice(i, 1);
+        } else {
+          iss.status = 'open'; iss.nextLevel = lvl + 1;
+          addLog(`${iss.actor} belum tuntas menangani "${iss.title}". Eskalasi ke ${lvl === 1 ? 'Dirjen ' + iss.correctUnit : 'Menteri Keuangan'}.`, 'warn');
+        }
+      }
+    }
+  }
+
+  // 1b. Proses pergantian pejabat (Keppres) dan dampak integritas pimpinan
+  state.cabinet.forEach((u) => {
+    if (u.pending) {
+      u.pending.weeks -= 1;
+      if (u.pending.weeks <= 0) {
+        const pool = (NAME_POOL[u.kind] || NAME_POOL.dirjen).filter((n) => n !== u.name);
+        const old = u.name;
+        u.name = pool[Math.floor(Math.random() * pool.length)];
+        u.capacity = Math.round(62 + Math.random() * 22); u.integrity = Math.round(68 + Math.random() * 20); u.pending = null;
+        addLog(`Pejabat baru ${u.post} dilantik: ${u.name} (menggantikan ${old}).`, 'important');
+        showToast(`${u.short}: pejabat baru dilantik.`);
+      }
+    }
+  });
+  const avgInt = state.cabinet.reduce((a, u) => a + u.integrity, 0) / state.cabinet.length;
+  S.publicTrust = clamp(S.publicTrust + (avgInt - 75) * 0.004 + (effCap(state, 'ITJEN') - 75) * 0.002, 5, 100);
+
+  // 2. Reformasi berjalan
+  state.reforms.forEach((r) => {
+    if (r.active && !r.done) { r.progress += 1 + ((effCap(state, 'SETJEN') >= 82 && state.time.totalWeeks % 4 === 0) ? 1 : 0); if (r.progress >= r.weeksTotal) { r.done = true; r.active = false; applyReformCompletion(r); } }
+  });
+
+  // 3. Dinamika makro mingguan
+  const b = state.budget, pm = programMods(state);
+  const proj = recalculateAPBN(state, true);
+  const infraBoost = (b.inf - 450) * 0.00025, eduBoost = (b.edu - 680) * 0.00012;
+  const taxDrag = (b.pph - 22) * -0.012 + (b.ppn - 11) * -0.015;
+  const yieldDrag = (M.sbnYield - 6.8) * -0.015;
+  const targetGdp = clamp(5.15 + infraBoost + eduBoost + taxDrag + yieldDrag + state.permBonus.gdpDelta + pm.gdp, 1.2, 7.2);
+  M.gdpGrowth = clamp(M.gdpGrowth * 0.92 + targetGdp * 0.08 + (Math.random() - 0.5) * 0.04, -1.5, 8.0);
+  const targetInf = clamp(2.7 + (b.ppn - 11) * 0.25 + (proj.deficitPct < -2.8 ? 0.5 : 0) - (b.sub - 350) * 0.0015 + pm.infl, 1.5, 9.5);
+  M.inflation = clamp(M.inflation * 0.9 + targetInf * 0.1 + (Math.random() - 0.5) * 0.05, 1.2, 11.0);
+  M.fx = clamp(M.fx + (M.inflation - 3.0) * 18 + (70 - S.marketTrust) * 4 + (Math.random() - 0.5) * 45, 13800, 20500);
+  const cadTarget = -0.7 + (proj.deficitPct * 0.35);
+  M.cad = clamp(M.cad * 0.94 + cadTarget * 0.06 + pm.cad, -4.8, 1.8);
+  const sosFactor = (b.sos - 480) * 0.000015 + (b.targeting === 'self' ? 0.0004 : 0) + pm.gini;
+  M.gini = clamp(M.gini - sosFactor, 0.310, 0.450);
+  M.poverty = clamp(M.poverty - sosFactor * 35 - (M.gdpGrowth - 4.5) * 0.02 - pm.poverty, 4.5, 15.5);
+  if (pm.tax) M.taxRatio = clamp(M.taxRatio + pm.tax, 7.5, 16.5);
+  if (pm.mkt) S.marketTrust = clamp(S.marketTrust + pm.mkt, 5, 100);
+  if (pm.pub) S.publicTrust = clamp(S.publicTrust + pm.pub, 5, 100);
+  S.alokasi = clamp(S.alokasi * 0.95 + (55 + (b.inf / 25) + (proj.eduPct >= 20 ? 12 : -15) + pm.alok + ((effCap(state, 'DJPb') + effCap(state, 'DJPK')) - 150) * 0.04 + ((b.invest == null ? 25 : b.invest) - 25) * 0.04) * 0.05, 10, 100);
+  S.distribusi = clamp(S.distribusi * 0.95 + (60 + (0.39 - M.gini) * 350 + (b.targeting === 'self' ? 8 : 0) + pm.dist) * 0.05, 10, 100);
+  const stabTarget = 78 - Math.abs(M.inflation - 2.8) * 6 - (proj.deficitPct < -3 ? 20 : 0) + (M.ksskAligned ? 6 : -12) + ((effCap(state, 'DJSEF') + effCap(state, 'DJSPSK')) - 150) * 0.05;
+  S.stabilisasi = clamp(S.stabilisasi * 0.94 + stabTarget * 0.06, 10, 100);
+
+  // 4. Majukan waktu
+  const endOfQuarter = state.time.week === 12;
+  state.time.totalWeeks += 1;
+  state.ap = state.maxAp;
+
+  if (endOfQuarter) {
+    const fq = state.time.quarter, fy = state.time.year, notes = [];
+    M.gdpNominal = M.gdpNominal * (1 + M.gdpGrowth / 400 + M.inflation / 400);
+    M.debtStock = Math.max(0, M.debtStock + proj.utangNetoRp / 4);
+    state.cabinet.forEach((u) => { u.capacity = clamp(u.capacity + (effCap(state, 'BPPK') - 70) * 0.03, 40, 100); });
+    M.debtRatio = (M.debtStock / M.gdpNominal) * 100;
+    if (b.salUse > 0) M.sal = clamp(M.sal - b.salUse / 4, 0, 800);
+    if (proj.deficitPct < -3.0 || M.debtRatio > 60.0) {
+      S.consecutiveBreachQuarters += 1;
+      S.marketTrust = clamp(S.marketTrust - 8, 5, 100); S.presTrust = clamp(S.presTrust - 7, 5, 100);
+      notes.push('Batas fiskal dilampaui (defisit > 3% atau utang > 60% PDB): kepercayaan pasar dan Presiden turun.');
+    } else S.consecutiveBreachQuarters = 0;
+
+    if (fq === 4 && state.bills.length) {
+      state.bills.slice().forEach((bl) => { notes.push(applyBillOutcome(bl, tallyBill(bl))); });
+      state.bills = [];
+    }
+    presidentReview(state, proj, notes);
+    let ratingInfo = null;
+    if (fq === 4) ratingInfo = ratingReview(state, proj);
+    state.history.push({ label: `T${fy}Q${fq}`, gdpGrowth: Number(M.gdpGrowth.toFixed(2)), deficitAbs: Number(Math.abs(proj.deficitPct).toFixed(2)), taxRatio: Number(proj.projTaxRatio.toFixed(2)), debtRatio: Number(M.debtRatio.toFixed(2)) });
+
+    const lim = presidentLimitCheck(state);
+    if (lim === 'end' || (fy === 5 && fq === 4)) {
+      state.time.finished = true;
+      saveGame(); renderAll(); showFinalTermReport(ratingInfo);
+      return { stopBatch: true };
+    }
+    if (lim === 'warn') notes.push('PERINGATAN KERAS PRESIDEN: kepercayaan Presiden menyentuh titik kritis. Satu peringatan lagi berarti pergantian menteri (reshuffle).');
+
+    state.time.week = 1;
+    if (fq === 4) { state.time.quarter = 1; state.time.year += 1; S.dpdSupport = false; } else state.time.quarter += 1;
+    const q = state.time.quarter;
+    if (q === 2) addLog('Penyusunan KEM-PPKF dan pagu indikatif bersama DPR RI dimulai.', 'info');
+    if (q === 3 && state.time.year < 5) spawnAnnualRAPBNBill(state);
+    if (q === 4) addLog('Pengesahan UU APBN tahun depan: pastikan dukungan fraksi sebelum akhir kuartal.', 'important');
+    spawnWeeklyEvent(state); spawnRegionalIssue(state);
+    saveGame(); renderAll();
+    showQuarterlyReport(fy, fq, notes, ratingInfo);
+    return { stopBatch: true };
+  }
+
+  state.time.week += 1;
+  if (state.time.week % 2 === 1 && Math.random() < 0.78) spawnWeeklyEvent(state);
+  if (state.time.week % 4 === 0) spawnRegionalIssue(state);
+
+  const lim = presidentLimitCheck(state);
+  if (lim === 'end') { saveGame(); renderAll(); showFinalTermReport(null); return { stopBatch: true }; }
+  if (lim === 'warn') {
+    saveGame(); renderAll();
+    openModal({
+      kicker: 'Peringatan Keras Istana Kepresidenan', title: 'Evaluasi Kinerja Menteri Keuangan oleh Presiden RI',
+      bodyHtml: `<p>Kepercayaan Presiden menurun ke titik kritis. Presiden meminta perbaikan segera dalam dua kuartal: disiplin fiskal (defisit ≤ 3% PDB), dukungan DPR RI, dan percepatan program prioritas. <b>Peringatan kedua berarti reshuffle.</b></p>`,
+      footerHtml: `<button class="btn btn-gold" data-act="close">Siap Melaksanakan Perbaikan</button>`,
+    });
+    return { stopBatch: true };
+  }
+  saveGame(); renderAll();
+  return { stopBatch: state.inbox.some((e) => e.urgent) };
+}
+
+function advanceOneMonth() {
+  for (let step = 0; step < 4; step++) {
+    const res = advanceOneWeek(step > 0);
+    if (res && res.stopBatch) break;
+  }
+}
+
+// =====================================================================
+// MODAL, TAB, TOAST
+// =====================================================================
+function openModal({ kicker, title, bodyHtml, footerHtml }) {
+  $('#modal-kicker').textContent = kicker || '';
+  $('#modal-title').textContent = title || '';
+  $('#modal-body').innerHTML = bodyHtml || '';
+  $('#modal-footer').innerHTML = footerHtml || '';
+  $('#modal-overlay').classList.remove('hidden');
+  $('#modal-body').scrollTop = 0;
+}
+function closeModal() { $('#modal-overlay').classList.add('hidden'); }
+function switchTab(name) {
+  activeTab = name;
+  if (state) renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =====================================================================
+// RENDER: KERANGKA (header, linimasa, KPI, navigasi)
+// =====================================================================
+function bar(pct, cls = '') { return `<div class="bar"><i class="${cls}" style="width:${clamp(pct, 0, 100)}%"></i></div>`; }
+
+function renderChrome(proj, dpr) {
+  const M = state.macro, S = state.scores, T = state.time;
+  $('#hdr-nama').textContent = state.meta.nama;
+  $('#hdr-bg').textContent = state.meta.bgLabel;
+  $('#hdr-date').textContent = `Thn ${T.year} • Q${T.quarter} • Mgg ${T.week}/12`;
+  $('#hdr-ap').innerHTML = Array.from({ length: state.maxAp }, (_, i) => `<span class="pip ${i < state.ap ? 'on' : ''}"></span>`).join('');
+  $('#btn-next-week').disabled = T.finished;
+  $('#btn-next-month').disabled = T.finished;
+
+  const qIdx = (T.year - 1) * 4 + (T.quarter - 1);
+  $('#tl-bar').innerHTML = Array.from({ length: 20 }, (_, i) => {
+    if (T.finished || i < qIdx) return '<i class="done"></i>';
+    if (i === qIdx) return `<i class="cur" style="--w:${Math.round(((T.week - 1) / 12) * 100)}%"></i>`;
+    return '<i></i>';
+  }).join('');
+  $('#tl-lab').innerHTML = Array.from({ length: 5 }, (_, i) => `<span class="${!T.finished && T.year === i + 1 ? 'cur' : ''}">Tahun ${i + 1}</span>`).join('');
+
+  const kp = [
+    ['PDB Riil', fmtNum(M.gdpGrowth) + '%', 'YoY', false],
+    ['Defisit', fmtNum(proj.deficitPct) + '%', '≤3%', proj.deficitPct < -3.0],
+    ['Utang', fmtNum(M.debtRatio, 1) + '%', '≤60%', M.debtRatio > 60],
+    ['Tax Ratio', fmtNum(proj.projTaxRatio) + '%', 'PDB', false],
+    ['Inflasi', fmtNum(M.inflation, 1) + '%', '', M.inflation > 4.8],
+    ['Kurs', (M.fx / 1000).toFixed(2) + 'k', 'USD', false],
+    ['Yield SBN', fmtNum(M.sbnYield) + '%', '10T', M.sbnYield > 7.8],
+    ['Rating', RATINGS[state.rating.idx], state.rating.outlook, false],
+    ['Pasar', Math.round(S.marketTrust) + '', '/100', S.marketTrust < 40],
+    ['Tax Morale', Math.round(S.publicTrust) + '%', '', false],
+    ['Presiden', Math.round(S.presTrust) + '', '/100', S.presTrust < 30],
+    ['DPR', fmtNum(dpr.seatPct, 0) + '%', dpr.yesSeats >= 291 ? '✓' : '<50%', dpr.yesSeats < 291],
+    ['BPK', M.bpkStatus, '', M.bpkStatus !== 'WTP'],
+  ];
+  $('#kpi-strip').innerHTML = kp.map(([l, v, n, w]) => `<div class="kpi ${w ? 'warn' : ''}"><small><span>${l}</span><em>${n}</em></small><b class="mono">${v}</b></div>`).join('');
+
+  const open = state.regionalIssues.filter((i) => i.status === 'open').length;
+  const badge = { dashboard: state.inbox.length, politik: state.bills.length, daerah: open };
+  const rail = TABS.map((t) => {
+    const n = badge[t.id];
+    return `<button class="navb ${activeTab === t.id ? 'on' : ''}" data-act="tab" data-tab="${t.id}"><span>${t.ic}&nbsp; ${t.long}</span>${n !== undefined ? `<span class="bd ${n ? '' : 'zero'}">${n}</span>` : ''}</button>`;
+  }).join('');
+  const progress = Math.min(100, Math.round(((T.totalWeeks - 1) / 240) * 100));
+  $('#rail-nav').innerHTML = rail + `<div class="card" style="margin-top:8px;padding:12px"><div class="row between small" style="font-weight:800;text-transform:uppercase"><span>Progres 5 tahun</span><span class="mono" style="color:var(--gold)">${progress}%</span></div><div style="margin-top:8px">${bar(progress, 'gold')}</div><p class="small" style="margin-top:8px">Minggu <b class="mono" style="color:#fff">${T.totalWeeks}</b> dari 240</p></div>`;
+  $('#bottom-nav').innerHTML = TABS.map((t) => {
+    const n = badge[t.id];
+    return `<button class="${activeTab === t.id ? 'on' : ''}" data-act="tab" data-tab="${t.id}"><span class="ic">${t.ic}</span>${t.label}${n ? `<span class="bd">${n}</span>` : ''}</button>`;
+  }).join('');
+}
+
+// =====================================================================
+// RENDER: TAB 1 — MEJA KERJA
+// =====================================================================
+function eventCard(ev) {
+  return `
+  <article class="event ${ev.urgent ? 'urgent' : ''}">
+    <div class="event-h">
+      <span class="row" style="gap:8px;flex-wrap:wrap"><span class="tag gold">${CAT_LABEL[ev.cat] || 'Nota Dinas'}</span><span class="eyebrow" style="color:var(--blue-l)">${ev.tag}</span></span>
+      <span class="tag ${ev.urgent ? 'solid' : ''}">${ev.urgent ? 'Mendesak' : 'Disposisi'}</span>
+    </div>
+    <div class="event-b">
+      <div><h4>${ev.title}</h4><p class="sub" style="margin-top:6px">${ev.desc}</p></div>
+      <div class="note">📚 <b>Relevansi TKF:</b> ${ev.theory}</div>
+      <div class="small">⚖️ <b style="color:var(--gold)">Dasar kewenangan Menkeu:</b> ${ev.auth}</div>
+      <div class="stack" style="gap:8px">
+        ${ev.options.map((o, i) => `<button class="opt" data-act="opt" data-uid="${ev.uid}" data-idx="${i}"><b><span>${o.label}</span><em>Putuskan ➔</em></b><span>${o.desc}</span></button>`).join('')}
+      </div>
+    </div>
+  </article>`;
+}
+
+function viewDashboard(proj) {
+  const M = state.macro, S = state.scores;
+  const risk = (proj.deficitPct < -3.0 ? 2 : proj.deficitPct < -2.7 ? 1 : 0) + (M.cad < -2.5 ? 1 : 0) + (M.sbnYield > 7.8 ? 1 : 0) + (M.inflation > 4.8 ? 1 : 0);
+  const ews = risk >= 3 ? ['SIAGA • RISIKO TINGGI', 'solid'] : risk >= 1 ? ['WASPADA • PANTAU KETAT', 'gold'] : ['STABIL • AMAN', 'ok'];
+  const cycle = {
+    1: '<b>Q1 (Jan–Mar):</b> eksekusi awal APBN, pencairan DIPA, pengawasan SPT tahunan.',
+    2: '<b>Q2 (Apr–Jun):</b> penyusunan KEM-PPKF dan pagu indikatif bersama DPR RI.',
+    3: '<b>Q3 (Jul–Sep):</b> Nota Keuangan dan pembahasan RAPBN di Banggar DPR.',
+    4: '<b>Q4 (Okt–Des):</b> pengesahan UU APBN tahun depan, akselerasi serapan, tinjauan peringkat kredit.',
+  }[state.time.quarter];
+  const openIss = state.regionalIssues.filter((i) => i.status === 'open').length;
+  const activeRef = state.reforms.filter((r) => r.active).length;
+  const rules = [
+    ['Defisit ≤ 3% PDB', proj.deficitPct >= -3.0, 'AMAN', 'LANGGAR'],
+    ['Utang ≤ 60% PDB', M.debtRatio <= 60.0, 'AMAN', 'KRITIS'],
+    ['Pendidikan ≥ 20% belanja', proj.eduPct >= 20.0, 'AMAN', '<20%'],
+    ['Koordinasi BI (KSSK)', M.ksskAligned, 'SELARAS', 'KONFLIK'],
+  ].map(([l, ok, a, b]) => `<div class="rule"><span>${l}</span><b class="mono ${ok ? 'ok' : 'bad'}">${ok ? a : b}</b></div>`).join('');
+  const inbox = state.inbox.length ? state.inbox.map(eventCard).join('') : `
+    <div class="card empty"><div class="big">✅</div><b style="color:#fff">Meja kerja bersih minggu ini</b><p style="margin-top:6px">Manfaatkan sisa Poin Aksi untuk melobi fraksi DPR, menugaskan Kakanwil, mengaktifkan program, atau meluncurkan reformasi. Lalu klik <b style="color:var(--gold)">Lanjut Minggu</b>.</p></div>`;
+  const scoreRow = (lab, v, cls) => `<div><div class="row between" style="font-size:12px;font-weight:700;margin-bottom:5px"><span>${lab}</span><span class="mono" style="color:var(--gold)">${Math.round(v)}/100</span></div>${bar(v, cls)}</div>`;
+  return `
+  <section class="card news">
+    <div style="min-width:0;flex:1 1 320px"><div class="eyebrow">📰 Tajuk Ekonomi & Fiskal Nasional</div><h2 class="nh">${state.news.headline}</h2><p class="sub" style="margin-top:6px">${state.news.sub}</p></div>
+    <div style="text-align:right"><div class="small" style="font-weight:800;text-transform:uppercase">Status EWS Fiskal</div><span class="tag ${ews[1]}" style="margin-top:5px">${ews[0]}</span></div>
+  </section>
+  <div class="split">
+    <div class="stack">
+      <div class="h3" style="margin:0"><span>📥 Meja Kerja & Disposisi Mingguan</span><span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">Selesaikan nota dinas mendesak sebelum lanjut</span></div>
+      ${inbox}
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="h3"><span>Agenda Minggu Ini</span><span class="tag gold">Q${state.time.quarter}</span></div>
+        <div class="note" style="margin-bottom:10px">${cycle}</div>
+        <div class="grid cols-4" style="gap:8px;grid-template-columns:repeat(2,1fr)">
+          <div class="stat"><small>Nota dinas</small><b class="mono">${state.inbox.length}</b></div>
+          <div class="stat"><small>RUU di DPR</small><b class="mono">${state.bills.length}</b></div>
+          <div class="stat"><small>Isu daerah terbuka</small><b class="mono">${openIss}</b></div>
+          <div class="stat"><small>Reformasi berjalan</small><b class="mono">${activeRef}</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h3"><span>Skor 3 Fungsi Fiskal</span><span class="small" style="text-transform:none;letter-spacing:0">Musgrave • UU 17/2003</span></div>
+        <div class="stack" style="gap:13px">
+          ${scoreRow('1. Alokasi (infrastruktur, SDM, BMN)', S.alokasi, '')}
+          ${scoreRow(`2. Distribusi (Gini ${fmtNum(M.gini, 3)} • Miskin ${fmtNum(M.poverty, 1)}%)`, S.distribusi, '')}
+          ${scoreRow('3. Stabilisasi (PDB, inflasi, CAD)', S.stabilisasi, 'gold')}
+        </div>
+        <div class="row between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+          <div><div class="small" style="font-weight:800;text-transform:uppercase">BI-Rate & Moneter</div><div style="font-weight:700;font-size:12.5px;margin-top:2px"><span class="mono" style="color:var(--gold)">${fmtNum(M.biRate)}%</span> • ${M.biStance}</div></div>
+          <button class="btn btn-ghost btn-sm" data-act="kssk">Rapat KSSK (1 AP)</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h3"><span>Realisasi APBN Berjalan</span><span class="tag">APBN Thn ${state.time.year}</span></div>
+        <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:8px">
+          <div class="stat blue"><small style="color:#CFE1FF">Pendapatan Negara</small><b class="mono">${fmtRpT(proj.totalRevenue)}</b></div>
+          <div class="stat"><small>Belanja Negara</small><b class="mono">${fmtRpT(proj.totalExpenditure)}</b></div>
+          <div class="stat gold"><small>Bunga Utang / Thn</small><b class="mono">${fmtRpT(proj.interestRp)}</b></div>
+          <div class="stat"><small>Saldo Anggaran Lebih</small><b class="mono">${fmtRpT(M.sal)}</b></div>
+        </div>
+      </div>
+      <div class="card"><div class="h3"><span>Rambu Konstitusi Fiskal</span></div>${rules}</div>
+      <div class="card"><div class="h3"><span>Catatan Keputusan Terbaru</span></div><div style="max-height:260px;overflow-y:auto">${state.logs.slice(0, 15).map((l) => `<div class="logline"><i class="${l.type}"></i><div><time class="mono">[${l.time}]</time>${l.text}</div></div>`).join('')}</div></div>
+    </div>
+  </div>`;
+}
+
+// =====================================================================
+// RENDER: TAB 2 — POSTUR APBN
+// =====================================================================
+const SLIDER_FMT = {
+  ppn: (v) => fmtNum(v, 1) + '%', pph: (v) => fmtNum(v, 1) + '%', cukaiIdx: (v) => v + '%',
+  edu: fmtRpT, sos: fmtRpT, sub: fmtRpT, inf: fmtRpT, tkd: fmtRpT, salUse: fmtRpT, invest: fmtRpT,
+};
+function slider(key, label, min, max, step, help) {
+  const d = state.draftBudget;
+  const v = d[key] == null ? 25 : d[key];
+  return `<div class="sl"><div class="lab"><span>${label}</span><b id="val-${key}" class="mono">${SLIDER_FMT[key](v)}</b></div>
+    <input type="range" data-bud="${key}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${label}" />${help ? `<p>${help}</p>` : ''}</div>`;
+}
+function selectBox(key, label, opts) {
+  const d = state.draftBudget;
+  return `<div class="field" style="margin-bottom:12px"><label for="sel-${key}">${label}</label><select id="sel-${key}" class="sel" data-bud="${key}">${opts.map(([v, t]) => `<option value="${v}" ${d[key] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`;
+}
+const sgn = (v) => (v < 0 ? '(' + Math.round(Math.abs(v)).toLocaleString('id-ID') + ')' : Math.round(v).toLocaleString('id-ID'));
+
+// Susunan baris postur APBN: [label, nilai, level, kunci]
+function postureLines(p) {
+  const L = [];
+  L.push(['A. PENDAPATAN NEGARA', p.totalRevenue, 0]);
+  L.push(['I. Penerimaan Perpajakan', p.taxRevenue, 1]);
+  L.push(['Pajak Penghasilan (PPh)', p.taxParts.pph, 2]);
+  L.push(['PPN & PPnBM', p.taxParts.ppn, 2]);
+  L.push(['Cukai', p.taxParts.cukai, 2]);
+  L.push(['Bea Masuk & Keluar', p.taxParts.bea, 2]);
+  L.push(['Pajak Lainnya (PBB, Bea Meterai, dll.)', p.taxParts.lain, 2]);
+  L.push(['II. Penerimaan Negara Bukan Pajak (PNBP)', p.pnbp, 1]);
+  L.push(['PNBP Sumber Daya Alam', p.pnbpSda, 2]);
+  L.push(['PNBP Non-SDA (BLU, dividen BUMN, BMN)', p.pnbpNon, 2]);
+  L.push(['III. Hibah', p.hibah, 1]);
+  L.push(['B. BELANJA NEGARA', p.totalExpenditure, 0]);
+  L.push(['I. Belanja Pemerintah Pusat', p.bpp, 1]);
+  L.push(['Belanja Kementerian/Lembaga', p.bKL, 1.5]);
+  L.push(['Pendidikan & SDM', state.draftBudget ? p._edu : 0, 2]);
+  L.push(['Perlindungan Sosial', p._sos, 2]);
+  L.push(['Infrastruktur & Belanja Modal', p._inf, 2]);
+  L.push(['Operasional & Pegawai', p.opNet, 2]);
+  if (p.progRp > 0) L.push(['Akselerasi Program Prioritas', p.progRp, 2]);
+  L.push(['Belanja Non-K/L', p.bNonKL, 1.5]);
+  L.push(['Subsidi (Energi & Non-Energi)', p.subNet, 2]);
+  L.push(['Pembayaran Bunga Utang', p.interestRp, 2]);
+  L.push(['II. Transfer ke Daerah (TKD)', p.tkd, 1]);
+  L.push(['C. KESEIMBANGAN PRIMER', p.primaryBalanceRp, 'key']);
+  L.push([p.deficitRp >= 0 ? 'D. SURPLUS ANGGARAN (A − B)' : 'D. DEFISIT ANGGARAN (A − B)', p.deficitRp, 'key']);
+  L.push(['E. PEMBIAYAAN ANGGARAN', p.pembiayaanTotal, 0]);
+  L.push(['I. Pembiayaan Utang (neto)', p.utangNetoRp, 1]);
+  L.push(['SBN Domestik (neto)', p.sbnDom, 2]);
+  L.push(['SBN Valas (neto)', p.sbnVal, 2]);
+  L.push(['Pinjaman Dalam & Luar Negeri (neto)', p.pinjaman, 2]);
+  L.push(['II. Pembiayaan Investasi (PMN, Dana Abadi)', -p.invest, 1]);
+  L.push(['III. Penggunaan SAL', p.salUse, 1]);
+  return L;
+}
+function withParts(p, b) { p._edu = b.edu; p._sos = b.sos; p._inf = b.inf; return p; }
+
+function postureHtml(pc, pd) {
+  const A = postureLines(pc), B = postureLines(pd);
+  const rows = A.map((r, i) => {
+    const d = B[i], lv = d[2], cls = lv === 'key' ? 'key' : lv === 0 ? 'l0' : lv === 1 || lv === 1.5 ? 'l1' : 'l2';
+    const chg = Math.abs(d[1] - r[1]) >= 0.5;
+    return `<div class="prow ${cls}"><span class="t">${d[0]}</span><span class="n">${sgn(r[1])}</span><span class="n ${chg ? 'chg' : ''}">${sgn(d[1])}</span><span class="n p">${fmtNum(d[1] / pd.gdp * 100, 2)}</span></div>`;
+  }).join('');
+  const bal = Math.abs(pd.utangNetoRp - pd.invest + pd.salUse - pd.pembiayaanTotal) < 0.5 && Math.abs(pd.totalRevenue - pd.totalExpenditure - pd.deficitRp) < 0.5;
+  const tile = (cls, lab, v, sub) => `<div class="stat ${cls}"><small>${lab}</small><b class="mono">${v}</b><small class="mono">${sub}</small></div>`;
+  const defLab = pd.deficitRp >= 0 ? 'Surplus Anggaran' : 'Defisit Anggaran';
+  const tiles = `<div class="proj">
+    ${tile('blue', 'Total Pendapatan Negara', fmtRpT(pd.totalRevenue), `Berjalan ${fmtRpT(pc.totalRevenue)} • ${fmtNum(pd.projTaxRatio)}% tax ratio`)}
+    ${tile('', 'Total Belanja Negara', fmtRpT(pd.totalExpenditure), `Berjalan ${fmtRpT(pc.totalExpenditure)} • Pend. ${fmtNum(pd.eduPct, 1)}%${pd.eduPct >= 20 ? ' ✓' : ' ⚠'}`)}
+    ${tile('gold', 'Keseimbangan Primer', (pd.primaryBalanceRp >= 0 ? '+' : '−') + fmtRpT(Math.abs(pd.primaryBalanceRp)), 'Pendapatan − (Belanja − Bunga)')}
+    ${tile('', defLab + ' (% PDB)', fmtNum(pd.deficitPct) + '%', `${pd.deficitRp >= 0 ? '+' : '−'}${fmtRpT(Math.abs(pd.deficitRp))} • batas −3,00%`)}
+    ${tile('gold', 'Total Pembiayaan', fmtRpT(pd.pembiayaanTotal), `Est. yield SBN ${fmtNum(pd.estYield)}%`)}
+  </div>`;
+  const seg = (items) => { const tot = items.reduce((a, x) => a + Math.max(0, x[1]), 0) || 1; const cols = ['#0061B2', '#2F7FE2', '#7FB2F0', '#FFD84B', '#B88A00', '#9FC7FF']; return `<div class="stackbar">${items.map((x, i) => `<i title="${x[0]}: ${fmtRpT(x[1])}" style="width:${Math.max(0, x[1]) / tot * 100}%;background:${cols[i % 6]}"></i>`).join('')}</div><div class="lg2">${items.map((x, i) => `<span><i style="background:${cols[i % 6]}"></i>${x[0]} ${fmtNum(Math.max(0, x[1]) / tot * 100, 0)}%</span>`).join('')}</div>`; };
+  const comp = `<div class="card"><div class="h3"><span>Komposisi Draft Usulan</span></div>
+    <div class="small" style="font-weight:700;margin-bottom:5px">Pendapatan Negara</div>${seg([['PPh', pd.taxParts.pph], ['PPN', pd.taxParts.ppn], ['Cukai', pd.taxParts.cukai], ['Bea & lain', pd.taxParts.bea + pd.taxParts.lain], ['PNBP', pd.pnbp], ['Hibah', pd.hibah]])}
+    <div class="small" style="font-weight:700;margin:14px 0 5px">Belanja Negara</div>${seg([['Belanja K/L', pd.bKL], ['Subsidi', pd.subNet], ['Bunga utang', pd.interestRp], ['TKD', pd.tkd]])}
+    <div class="small" style="font-weight:700;margin:14px 0 5px">Sumber Pembiayaan Utang</div>${seg([['SBN domestik', pd.sbnDom], ['SBN valas', pd.sbnVal], ['Pinjaman', pd.pinjaman]])}
+    <div class="note" style="margin-top:14px">${bal ? '✓' : '⚠'} <b>Identitas anggaran:</b> Pendapatan − Belanja = Surplus/(Defisit); Pembiayaan Utang + Investasi + SAL = −(Surplus/Defisit). Angka dalam kurung = negatif.</div></div>`;
+  const table = `<div class="card flush"><div class="ptab">
+    <div class="prow hd"><span>Uraian (Rp triliun)</span><span class="n">Berjalan</span><span class="n">Draft</span><span class="n p">% PDB</span></div>${rows}</div></div>`;
+  return { tiles, table, comp };
+}
+
+function viewApbn() {
+  const maxSal = Math.min(200, Math.floor(state.macro.sal / 10) * 10);
+  state.draftBudget.salUse = Math.min(state.draftBudget.salUse, maxSal);
+  return `
+  <section class="card">
+    <div class="row between wrap" style="gap:14px">
+      <div style="flex:1 1 320px"><div class="eyebrow">Postur APBN • Kewenangan Menteri Keuangan (UU 17/2003; Pasal 23 UUD 1945)</div><h2 class="title" style="margin-top:4px">Postur APBN Tahun ${state.time.year}</h2>
+      <p class="sub" style="margin-top:4px">Pendapatan, belanja, keseimbangan primer, surplus/defisit, dan pembiayaan. Geser instrumen di bawah, bandingkan kolom <b style="color:#fff">Berjalan</b> dengan <b style="color:var(--gold)">Draft</b>, lalu terapkan. Perubahan tarif pajak diajukan ke DPR (Pasal 23A).</p></div>
+      <button class="btn btn-gold" data-act="apply">Terapkan / Ajukan Revisi (1 AP)</button>
+    </div>
+  </section>
+  <div id="posture-tiles"></div>
+  <div class="split"><div id="posture-table"></div><div id="posture-comp"></div></div>
+  <div class="h3" style="margin-bottom:0"><span>Instrumen Kebijakan Fiskal</span><span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">Geser untuk memperbarui kolom Draft</span></div>
+  <div class="grid cols-3">
+    <section class="card">
+      <div class="h3"><span>A. Pendapatan Negara</span><span class="tag">DJP • DJBC • DJA</span></div>
+      ${slider('ppn', 'Tarif PPN Standar', 9, 13, 0.5, 'Kenaikan PPN menaikkan penerimaan cepat, namun menekan daya beli dan inflasi.')}
+      ${slider('pph', 'Tarif PPh Badan', 18, 26, 0.5, 'Basri et al. (2019): administrasi pajak (KPP Madya) lebih efektif daripada menaikkan tarif statutori.')}
+      ${slider('cukaiIdx', 'Intensitas Cukai (HT & MBDK)', 80, 135, 5, 'Pajak Pigouvian mengoreksi eksternalitas, tetapi tarif terlalu tinggi memicu rokok ilegal.')}
+      ${selectBox('taxAdmin', 'Strategi Administrasi Pajak (DJP)', [['standard', 'Standar (KPP Pratama reguler)'], ['mto', 'Ekspansi KPP Madya / MTO (Basri et al.)'], ['aggressive', 'Pemeriksaan agresif lintas sektor (risiko tax morale)']])}
+    </section>
+    <section class="card">
+      <div class="h3"><span>B. Belanja Negara</span><span class="tag">DJA • DJPb • DJPK</span></div>
+      ${slider('edu', 'Pendidikan & SDM (≥20%)', 550, 950, 10, '')}
+      ${slider('sos', 'Perlindungan Sosial (PKH/Bansos)', 300, 750, 10, '')}
+      ${slider('sub', 'Subsidi Energi (BBM & Listrik)', 150, 650, 10, '')}
+      ${slider('inf', 'Infrastruktur & Belanja Modal', 250, 750, 10, '')}
+      ${slider('tkd', 'Transfer ke Daerah (TKD)', 700, 1150, 10, '')}
+      ${selectBox('targeting', 'Penargetan Bansos/PKH (Alatas et al.)', [['pmt', 'Automatic screening (PMT / DTKS reguler)'], ['self', 'Self-targeting + verifikasi PMT (lebih tepat sasaran)'], ['universal', 'Bantuan meluas / non-selektif (populer, boros)']])}
+    </section>
+    <section class="card">
+      <div class="h3"><span>C. Pembiayaan Anggaran</span><span class="tag">DJPPR</span></div>
+      ${selectBox('debtMix', 'Strategi Penerbitan Utang', [['balanced', 'Seimbang (SBN domestik, valas, pinjaman)'], ['domestic', 'Dominan domestik & ritel (minim risiko kurs)'], ['global', 'Global bond & pinjaman LN (yield rendah, risiko kurs)'], ['green', 'Green sukuk & transisi hijau (+kepercayaan pasar)']])}
+      ${slider('salUse', 'Penggunaan SAL (buffer kas)', 0, Math.max(0, maxSal), 10, 'Mengurangi penerbitan utang baru, namun menipiskan bantalan kas darurat.')}
+      ${slider('invest', 'Pembiayaan Investasi (PMN & Dana Abadi)', 0, 100, 5, 'Menambah kebutuhan pembiayaan; memberi dividen PNBP dan penguatan fungsi alokasi.')}
+      <div class="note"><b>💡 Ekonomi terbuka:</b> (S − I) = (G − T) + (X − M). Defisit melebar tanpa kenaikan tabungan domestik memicu <i>Twin Deficits</i> (Handoyo et al., 2020).</div>
+    </section>
+  </div>
+  <div class="row noprint" style="justify-content:flex-end"><button class="btn btn-gold" data-act="apply">Terapkan / Ajukan Revisi (1 AP)</button></div>`;
+}
+
+function updateApbnPreview() {
+  if (!$('#posture-table')) return;
+  const d = state.draftBudget;
+  const pc = withParts(computeProjection(state, state.budget), state.budget), pd = withParts(computeProjection(state, d), d);
+  const h = postureHtml(pc, pd);
+  $('#posture-tiles').innerHTML = h.tiles; $('#posture-table').innerHTML = h.table; $('#posture-comp').innerHTML = h.comp;
+  Object.keys(SLIDER_FMT).forEach((k) => { const el = $('#val-' + k); if (el) el.textContent = SLIDER_FMT[k](d[k] == null ? 25 : d[k]); });
+}
+
+// =====================================================================
+// RENDER: TAB 3 — KABINET KEMENTERIAN KEUANGAN
+// =====================================================================
+function officialCard(u) {
+  const eff = Math.round(effCap(state, u.id));
+  const isW = u.kind === 'wamen';
+  return `<div class="card stack" style="justify-content:space-between;gap:10px">
+    <div>
+      <div class="row between wrap"><span class="tag ${isW ? 'solid' : 'gold'} mono">${u.short}</span>${u.pending ? '<span class="tag">Proses Keppres • Plt</span>' : ''}</div>
+      <h4 style="font-size:13px;font-weight:800;margin-top:8px;line-height:1.3">${u.post}</h4>
+      <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-top:3px">${esc(u.name)}</div>
+      <p class="small" style="margin-top:5px">${isW ? 'Portofolio: ' + u.mandate : u.role}</p>
+      <div class="small" style="margin-top:6px;color:var(--blue-l);font-weight:700">Dampak: ${EFFECT_TEXT[u.id] || ''}</div>
+      <div class="stack" style="gap:8px;margin-top:10px">
+        <div><div class="row between small" style="font-weight:700;margin-bottom:3px"><span>Kapasitas${eff !== Math.round(u.capacity) ? ' (efektif ' + eff + '%)' : ''}</span><span class="mono" style="color:var(--gold)">${Math.round(u.capacity)}%</span></div>${bar(u.capacity)}</div>
+        <div><div class="row between small" style="font-weight:700;margin-bottom:3px"><span>Integritas</span><span class="mono" style="color:var(--blue-l)">${Math.round(u.integrity)}%</span></div>${bar(u.integrity, 'gold')}</div>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:${isW ? '1fr' : '1fr 1fr'};gap:6px">
+      <button class="btn btn-ghost btn-sm" data-act="boost" data-unit="${u.id}">Beri Arahan (1 AP)</button>
+      ${isW ? '<p class="small" style="text-align:center">Wamen diangkat Presiden; Menkeu hanya memberi arahan.</p>' : `<button class="btn btn-ghost btn-sm" data-act="replace" data-unit="${u.id}" ${u.pending ? 'disabled' : ''}>Usulkan Ganti (2 AP)</button>`}
+    </div></div>`;
+}
+
+function viewKabinet() {
+  const c = state.cabinet;
+  const avgC = Math.round(c.reduce((a, u) => a + u.capacity, 0) / c.length), avgI = Math.round(c.reduce((a, u) => a + u.integrity, 0) / c.length);
+  const byId = (id) => c.find((u) => u.id === id);
+  const groups = c.filter((u) => u.kind === 'wamen').map((w) => `
+    <section class="stack">
+      <div class="h3" style="margin:0"><span>${w.short} • ${w.mandate}</span><span class="tag">${w.oversees.length} unit</span></div>
+      <div class="grid cols-3">${officialCard(w)}${w.oversees.map((id) => officialCard(byId(id))).join('')}</div>
+    </section>`).join('');
+  return `
+  <section class="card">
+    <div class="row between wrap" style="gap:14px">
+      <div style="flex:1 1 320px"><div class="eyebrow">Pimpinan Kementerian Keuangan RI (nama pejabat fiktif)</div><h2 class="title" style="margin-top:4px">Kabinet Kemenkeu: Wamen, Sekjen, Dirjen & Kepala Badan</h2>
+      <p class="sub" style="margin-top:4px">Menteri Keuangan memberi arahan dan mengusulkan pergantian pejabat; penetapan Dirjen dan Kepala Badan melalui TPA dan Keputusan Presiden, sedangkan Wamenkeu diangkat Presiden. Kapasitas tiap unit memengaruhi variabel fiskal.</p></div>
+      <div class="row" style="gap:8px"><span class="tag gold" style="padding:6px 12px">Kapasitas <b class="mono">${avgC}%</b></span><span class="tag" style="padding:6px 12px">Integritas <b class="mono">${avgI}%</b></span></div>
+    </div>
+  </section>
+  ${groups}`;
+}
+
+// =====================================================================
+// RENDER: TAB 4 — POLITIK (DPR & DIPLOMASI)
+// =====================================================================
+function viewPolitik(dpr) {
+  const bills = state.bills.length ? state.bills.map((b) => `
+    <div class="card stack" style="gap:10px;border-color:var(--gold)">
+      <span><span class="tag solid">${b.type === 'rapbn' ? 'Agenda Konstitusi Tahunan' : 'RUU Keuangan Negara'}</span></span>
+      <h4 style="font-size:14.5px;font-weight:800">${b.title}</h4><p class="sub">${b.desc}</p>
+      <div class="note">📚 ${b.theory}</div>
+      <button class="btn btn-blue btn-block" data-act="vote" data-id="${b.id}">Bawa ke Rapat Paripurna (Voting)</button>
+    </div>`).join('') : `<div class="card empty">Tidak ada RUU menunggu voting. RUU APBN tahun berikutnya masuk pada Q3; ajukan perubahan tarif lewat tab APBN.</div>`;
+  const facs = state.factions.map((f) => {
+    const yes = f.support >= 52;
+    return `<div class="card fac">
+      <div>
+        <div class="row between"><span class="tag" style="background:${f.color};color:${inkOn(f.color)};border-color:transparent">${f.code} • ${f.seats} kursi</span><b class="mono" style="color:${yes ? 'var(--gold)' : 'var(--dim)'}">${Math.round(f.support)}% ${yes ? '✓' : ''}</b></div>
+        <h4 style="font-size:13.5px;font-weight:800;margin-top:8px">${f.name}</h4><p class="small">${f.stance}</p>
+        <div style="margin-top:9px">${bar(f.support, yes ? '' : 'gold')}</div>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px">
+        <button class="btn btn-ghost btn-sm" data-act="lobby" data-fid="${f.id}" data-strat="teknokratis">Paparan BKF</button>
+        <button class="btn btn-ghost btn-sm" data-act="lobby" data-fid="${f.id}" data-strat="daerah">Komitmen DAK</button>
+        <button class="btn btn-ghost btn-sm" data-act="lobby" data-fid="${f.id}" data-strat="sosial">Dialog Sosial</button>
+      </div></div>`;
+  }).join('');
+  const dip = DIPLOMACY.map((d) => {
+    const left = (state.dipl[d.id] || 0) - state.time.totalWeeks;
+    return `<div class="card stack" style="justify-content:space-between">
+      <div><div class="row between wrap"><span style="font-size:20px">${d.icon}</span><span class="tag">${d.unit}</span></div>
+      <h4 style="font-size:13.5px;font-weight:800;margin-top:6px">${d.title}</h4>
+      <div class="note" style="margin-top:8px"><b>📚 ${d.theory}</b><br>${d.effectText}</div></div>
+      <button class="btn btn-blue btn-sm btn-block" data-act="dipl" data-id="${d.id}" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Jeda ${left} minggu` : 'Laksanakan (1 AP)'}</button></div>`;
+  }).join('');
+  return `
+  <section class="card">
+    <div class="row between wrap" style="gap:14px;margin-bottom:14px">
+      <div style="flex:1 1 320px"><div class="eyebrow">Politik Anggaran • Komisi XI & Banggar DPR RI • UUD 1945 Pasal 20A, 22D, 23</div><h2 class="title" style="margin-top:4px">Fraksi Partai Politik di DPR RI</h2>
+      <p class="sub" style="margin-top:4px">Lobi 8 fraksi partai (nama fiktif) secara teknokratis dan konstitusional untuk mengesahkan RAPBN tahunan dan RUU keuangan negara. Kewenangan Menkeu terbatas pada urusan keuangan negara.</p></div>
+      <div class="row" style="gap:10px">
+        <div class="stat" style="text-align:center"><small>Estimasi dukungan</small><b class="mono" style="color:var(--gold)">${dpr.yesSeats} / ${dpr.totalSeats}</b><small>${fmtNum(dpr.seatPct, 1)}% (${dpr.yesSeats >= 291 ? 'mayoritas' : 'minoritas'})</small></div>
+        <button class="btn btn-ghost" data-act="dpd">Konsultasi DPD RI<br><span class="small">(Pasal 22D • 1 AP)</span></button>
+      </div>
+    </div>
+    <div class="seatbar">${state.factions.map((f) => `<i title="${f.name}: ${f.seats} kursi" style="width:${(f.seats / 580) * 100}%;background:${f.color};opacity:${f.support >= 52 ? 1 : 0.3}"></i>`).join('')}</div>
+    <div class="row between wrap small" style="margin-top:8px"><span>Ambang pengesahan: <b style="color:#fff">291 kursi (50% + 1)</b></span><span>DPD RI: <b style="color:var(--gold)">${state.scores.dpdSupport ? 'Mendukung (+18 kursi setara)' : 'Belum dikonsultasikan'}</b></span></div>
+  </section>
+  <div class="split dpr">
+    <div class="stack"><div class="h3" style="margin:0">📜 Agenda RUU & RAPBN</div>${bills}</div>
+    <div class="stack"><div class="h3" style="margin:0"><span>🏛️ 8 Fraksi Partai Politik</span><span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">Tiap lobi 1 AP</span></div><div class="grid cols-2">${facs}</div></div>
+  </div>
+  <section class="stack"><div class="h3" style="margin:0"><span>🌐 Diplomasi Keuangan Menteri Keuangan</span><span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">Ada masa jeda antarpelaksanaan</span></div><div class="grid cols-3">${dip}</div></section>`;
+}
+
+// =====================================================================
+// RENDER: TAB 5 — MASALAH DAERAH (Kakanwil → Dirjen → Menkeu)
+// =====================================================================
+function viewDaerah() {
+  const issues = state.regionalIssues.length ? state.regionalIssues.map((iss) => {
+    const step = (n, lab) => `<span class="${iss.status === 'in_progress' && iss.level === n ? 'now' : iss.nextLevel > n || (iss.status === 'in_progress' && iss.level > n) ? 'done' : iss.status === 'open' && iss.nextLevel === n ? 'now' : ''}">${n}. ${lab}</span>`;
+    let act = '';
+    if (iss.status === 'open' && iss.nextLevel === 1) act = `<div class="small" style="font-weight:800;text-transform:uppercase;margin-bottom:8px">Langkah 1: tugaskan Kepala Kantor Wilayah (1 AP)</div><div class="grid" style="grid-template-columns:repeat(2,1fr);gap:7px">${['DJP', 'DJBC', 'DJPb', 'DJKN'].map((u) => `<button class="btn btn-ghost btn-sm" data-act="assign" data-issue="${iss.uid}" data-unit="${u}">Kakanwil ${u}</button>`).join('')}</div>`;
+    else if (iss.status === 'open' && iss.nextLevel === 2) act = `<div class="small" style="font-weight:800;text-transform:uppercase;margin-bottom:8px">Kakanwil belum tuntas. Langkah 2: eskalasi</div><button class="btn btn-blue btn-sm btn-block" data-act="escalate" data-issue="${iss.uid}">Eskalasi ke Dirjen ${iss.correctUnit} (1 AP)</button>`;
+    else if (iss.status === 'open') act = `<div class="small" style="font-weight:800;text-transform:uppercase;margin-bottom:8px">Dirjen belum tuntas. Langkah 3: Menkeu memutuskan</div><button class="btn btn-gold btn-sm btn-block" data-act="escalate" data-issue="${iss.uid}">Menteri Keuangan Turun Tangan (2 AP)</button>`;
+    else act = `<div class="row between small" style="font-weight:700;margin-bottom:6px"><span>Ditangani ${iss.actor}</span><span>Sisa ${iss.weeksLeft} mgg</span></div>${bar(Math.max(25, 100 - iss.weeksLeft * 22))}`;
+    return `<div class="card stack" style="justify-content:space-between;border-color:${iss.status === 'open' ? 'var(--gold)' : 'var(--blue-l)'}">
+      <div>
+        <div class="row between wrap" style="margin-bottom:8px"><span class="tag">📍 ${iss.region}</span><span class="tag ${iss.status === 'open' ? 'solid' : ''}">${iss.status === 'open' ? `Prioritas ${iss.severity}` : 'Sedang ditangani'}</span></div>
+        <h4 style="font-size:14.5px;font-weight:800">${iss.title}</h4><p class="sub" style="margin-top:5px">${iss.desc}</p>
+        <div class="small" style="margin-top:7px;color:var(--blue-l);font-weight:700">📚 ${iss.theory} • Unit berwenang: ${iss.correctUnit}</div>
+        <div class="ladder" style="margin-top:10px">${step(1, 'Kakanwil')}${step(2, 'Dirjen')}${step(3, 'Menkeu')}</div>
+      </div>
+      <div style="padding-top:10px;border-top:1px solid var(--line)">${act}</div>
+    </div>`;
+  }).join('') : `<div class="card empty" style="grid-column:1/-1">Seluruh Kantor Wilayah melaporkan kondisi operasional stabil minggu ini.</div>`;
+  return `
+  <section class="card row between wrap" style="gap:14px">
+    <div style="flex:1 1 320px"><div class="eyebrow">Instansi Vertikal Kementerian Keuangan RI</div><h2 class="title" style="margin-top:4px">Penyelesaian Masalah Keuangan Negara di Daerah</h2>
+    <p class="sub" style="margin-top:4px">Urutan kewenangan: <b style="color:#fff">① Kepala Kantor Wilayah → ② Direktur Jenderal terkait → ③ Menteri Keuangan</b>. Tugaskan Kakanwil dari unit yang tepat (DJP, DJBC, DJPb, DJKN). Jika belum tuntas, eskalasi ke jenjang berikutnya; Menkeu memutuskan hanya di langkah terakhir dan menelan biaya Poin Aksi paling besar.</p></div>
+  </section>
+  <div class="grid cols-2">${issues}</div>
+  <div class="note">Kapasitas Kakanwil dan Dirjen (tab Kabinet) menentukan peluang berhasil tiap jenjang. Masalah yang tidak ditangani menimbulkan beban mingguan pada penerimaan, kepercayaan, dan pertumbuhan.</div>`;
+}
+
+// =====================================================================
+// RENDER: TAB 5 — PROGRAM & REFORMASI
+// =====================================================================
+function viewProgram(proj) {
+  const progs = PROGRAMS.map((p) => {
+    const on = state.programs[p.id];
+    return `<div class="card stack" style="justify-content:space-between;border-color:${on ? 'var(--gold)' : 'var(--line)'}">
+      <div>
+        <div class="row between wrap"><span style="font-size:22px">${p.icon}</span><span class="tag ${on ? 'solid' : ''}">${on ? 'Akselerasi aktif' : `+${fmtRpT(p.cost)}/thn`}</span></div>
+        <h4 style="font-size:14.5px;font-weight:800;margin-top:6px">${p.title}</h4><p class="sub" style="margin-top:4px">${p.desc}</p>
+        <div class="note" style="margin-top:9px"><b>📚 ${p.theory}</b><br>${p.effectText}</div>
+      </div>
+      <button class="btn ${on ? 'btn-ghost' : 'btn-blue'} btn-block" data-act="program" data-id="${p.id}">${on ? 'Hentikan Akselerasi (1 AP)' : 'Aktifkan Akselerasi (1 AP)'}</button>
+    </div>`;
+  }).join('');
+  const refs = state.reforms.map((r) => {
+    const pct = r.done ? 100 : r.active ? Math.round((r.progress / r.weeksTotal) * 100) : 0;
+    return `<div class="card stack" style="justify-content:space-between;border-color:${r.done ? 'var(--gold)' : r.active ? 'var(--blue-l)' : 'var(--line)'}">
+      <div>
+        <div class="row between wrap" style="margin-bottom:8px"><span class="tag">Unit ${r.unit} • ${r.weeksTotal} minggu</span><span class="tag ${r.done ? 'solid' : r.active ? 'gold' : ''}">${r.done ? '✓ Aktif permanen' : r.active ? `Berjalan ${r.progress}/${r.weeksTotal}` : `Biaya ${r.apCost} AP`}</span></div>
+        <h4 style="font-size:14.5px;font-weight:800">${r.title}</h4><p class="sub" style="margin-top:4px">${r.desc}</p>
+        <div class="note" style="margin-top:9px"><b>📚 ${r.theory}</b><br><b>Dampak:</b> ${r.effectText}</div>
+      </div>
+      ${r.active || r.done ? `<div>${bar(pct, r.done ? 'gold' : '')}</div>` : `<button class="btn btn-blue btn-block" data-act="reform" data-id="${r.id}">Luncurkan Reformasi (${r.apCost} AP)</button>`}
+    </div>`;
+  }).join('');
+  return `
+  <section class="card"><div class="eyebrow">Program Prioritas Pemerintah</div><h2 class="title" style="margin-top:4px">Akselerasi Program & Trade-off Fiskal</h2>
+    <p class="sub" style="margin-top:4px">Menkeu tidak melaksanakan program; kewenangannya adalah menetapkan pagu, skema pembiayaan, dan penyaluran dana. Anggaran dasar sudah ada di APBN. Akselerasi menambah belanja, menaikkan kepercayaan Presiden tiap kuartal, tetapi melebarkan defisit. Biaya aktif saat ini: <b class="mono" style="color:var(--gold)">${fmtRpT(proj.progRp)}</b>/tahun.</p></section>
+  <div class="grid cols-2">${progs}</div>
+  <section class="card"><div class="eyebrow">Transformasi Kebijakan & State Capacity</div><h2 class="title" style="margin-top:4px">Program Reformasi Fiskal Jangka Menengah</h2>
+    <p class="sub" style="margin-top:4px">Inisiatif struktural berbasis bukti empiris yang memberi dampak permanen selama masa jabatan.</p></section>
+  <div class="grid cols-2">${refs}</div>`;
+}
+
+// =====================================================================
+// RENDER: TAB 6 — ANALISIS
+// =====================================================================
+function lineChart(data, keyA, keyB, colA, colB, maxY, ref) {
+  if (!data || !data.length) return '';
+  const w = 520, h = 210, pl = 36, pr = 16, pt = 16, pb = 30, cw = w - pl - pr, ch = h - pt - pb;
+  const pts = data.length === 1 ? [data[0], data[0]] : data;
+  const x = (i) => pl + (i / (pts.length - 1)) * cw, y = (v) => pt + ch - (clamp(v, 0, maxY) / maxY) * ch;
+  const path = (k) => pts.map((d, i) => `${i ? 'L' : 'M'} ${x(i).toFixed(1)} ${y(d[k]).toFixed(1)}`).join(' ');
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((r) => { const yy = pt + ch - r * ch; return `<line x1="${pl}" y1="${yy}" x2="${w - pr}" y2="${yy}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 3"/><text x="${pl - 6}" y="${yy + 3}" text-anchor="end" font-size="9" fill="#9FB6D8" font-family="JetBrains Mono">${(r * maxY).toFixed(maxY > 20 ? 0 : 1)}</text>`; }).join('');
+  const refL = ref != null ? `<line x1="${pl}" y1="${y(ref)}" x2="${w - pr}" y2="${y(ref)}" stroke="#FFD84B" stroke-width="1.2" stroke-dasharray="5 3"/><text x="${w - pr}" y="${y(ref) - 4}" text-anchor="end" font-size="9" font-weight="700" fill="#FFD84B">Batas ${ref}%</text>` : '';
+  const step = Math.max(1, Math.ceil(pts.length / 7));
+  const labs = pts.map((d, i) => (i % step === 0 || i === pts.length - 1) ? `<text x="${x(i)}" y="${h - 8}" text-anchor="middle" font-size="9" fill="#9FB6D8" font-family="JetBrains Mono">${d.label}</text>` : '').join('');
+  const dots = (k, c) => pts.map((d, i) => `<circle cx="${x(i)}" cy="${y(d[k])}" r="3" fill="${c}"><title>${d.label}: ${d[k]}</title></circle>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img" aria-label="Grafik tren kuartalan">${grid}${refL}<path d="${path(keyA)}" fill="none" stroke="${colA}" stroke-width="2.5" stroke-linejoin="round"/><path d="${path(keyB)}" fill="none" stroke="${colB}" stroke-width="2.5" stroke-linejoin="round"/>${dots(keyA, colA)}${dots(keyB, colB)}${labs}</svg>`;
+}
+
+function viewAnalisis(proj) {
+  const M = state.macro;
+  const ews = [
+    ['Defisit APBN (% PDB)', `${fmtNum(proj.deficitPct)}%`, '≥ −3,00%', proj.deficitPct >= -3.0],
+    ['Defisit Transaksi Berjalan', `${fmtNum(M.cad)}%`, '≥ −2,50%', M.cad >= -2.5],
+    ['Rasio Utang terhadap PDB', `${fmtNum(M.debtRatio, 1)}%`, '≤ 60,0%', M.debtRatio <= 60.0],
+    ['Inflasi IHK', `${fmtNum(M.inflation, 1)}%`, '≤ 4,0%', M.inflation <= 4.0],
+    ['Yield SBN 10 Tahun', `${fmtNum(M.sbnYield)}%`, '≤ 7,50%', M.sbnYield <= 7.5],
+    ['Bantalan Kas Darurat (SAL)', fmtRpT(M.sal), '≥ Rp 150 T', M.sal >= 150],
+  ].map(([n, v, lim, ok]) => `<div class="row between" style="padding:9px 11px;border-radius:12px;border:1px solid ${ok ? 'var(--line)' : 'var(--gold)'};background:${ok ? 'rgba(255,255,255,.04)' : 'rgba(255,216,75,.1)'}"><div><b style="font-size:12.5px">${n}</b><div class="small">Ambang aman: ${lim}</div></div><div style="text-align:right"><b class="mono" style="color:${ok ? '#fff' : 'var(--gold)'}">${v}</b><div class="small" style="font-weight:800;color:${ok ? 'var(--blue-l)' : 'var(--gold)'}">${ok ? 'AMAN' : 'SINYAL EWS'}</div></div></div>`).join('');
+  const rh = state.rating.history.length ? state.rating.history.map((r) => `<div class="rule"><span>Tahun ${r.year}</span><span class="mono">${r.rating} • skor ${r.score} • ${r.outlook}${r.change > 0 ? ' ▲' : r.change < 0 ? ' ▼' : ''}</span></div>`).join('') : '<p class="small">Tinjauan pertama berlangsung di akhir Tahun 1 (Q4).</p>';
+  const theories = state.theoriesPracticed.map((t) => `<div class="card" style="padding:12px;background:rgba(47,127,226,.1)"><div class="row between"><time class="mono small" style="color:var(--blue-l)">${t.time}</time><span class="tag gold">TKF</span></div><b style="font-size:12.5px;display:block;margin-top:4px">${t.name}</b><p class="small" style="margin-top:3px">${t.desc}</p></div>`).join('');
+  return `
+  <section class="card row between wrap" style="gap:14px">
+    <div style="flex:1 1 320px"><div class="eyebrow">Evaluasi Akademik • Teori dan Kebijakan Fiskal (PKN STAN)</div><h2 class="title" style="margin-top:4px">Tren Kuartalan, Early Warning System & Pemetaan Teori</h2></div>
+    <button class="btn btn-blue noprint" data-act="print">🖨️ Cetak / Simpan Laporan PDF</button>
+  </section>
+  <div class="grid cols-2">
+    <div class="card"><div class="h3"><span>PDB (%) & Defisit APBN (% PDB)</span><span class="legend"><span><i style="background:#2F7FE2"></i>PDB</span><span><i style="background:#FFD84B"></i>Defisit</span></span></div>${lineChart(state.history, 'gdpGrowth', 'deficitAbs', '#2F7FE2', '#FFD84B', 8, 3.0)}</div>
+    <div class="card"><div class="h3"><span>Tax Ratio (%) & Utang (% PDB)</span><span class="legend"><span><i style="background:#2F7FE2"></i>Tax ratio</span><span><i style="background:#FFD84B"></i>Utang</span></span></div>${lineChart(state.history, 'taxRatio', 'debtRatio', '#2F7FE2', '#FFD84B', 65, 60)}</div>
+  </div>
+  <div class="split eq">
+    <div class="stack">
+      <div class="card"><div class="h3"><span>Early Warning System</span><span class="tag">Handoyo et al., 2020</span></div><p class="small" style="margin-bottom:10px">Memantau kerentanan utang dan risiko <i>Twin Deficits</i>.</p><div class="stack" style="gap:8px">${ews}</div></div>
+      <div class="card"><div class="h3"><span>Peringkat Kredit (simulasi)</span><span class="tag gold">${state.rating.outlook}</span></div>
+        <div class="ratingbox" style="margin-bottom:10px"><span class="big mono">${RATINGS[state.rating.idx]}</span><span class="small">Skala simulasi BB+ s.d. A−. Tinjauan setiap akhir tahun berdasarkan utang, defisit, rasio pajak, pertumbuhan, dan koordinasi BI.</span></div>${rh}</div>
+    </div>
+    <div class="stack">
+      <div class="card"><div class="h3"><span>Jurnal Teori TKF yang Dipraktikkan</span><span class="tag gold">${state.theoriesPracticed.length} teori</span></div><div class="stack" style="gap:9px;max-height:420px;overflow-y:auto">${theories}</div></div>
+      <div class="card"><div class="h3"><span>Peta Literatur</span></div><ul style="padding-left:16px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:5px">${LITERATURE.map((l) => `<li>${l}</li>`).join('')}</ul></div>
+    </div>
+  </div>`;
+}
+
+// =====================================================================
+// RENDER UTAMA
+// =====================================================================
+function renderAll() {
+  if (!state) return;
+  const proj = recalculateAPBN(state, false), dpr = getDprSupport(state);
+  renderChrome(proj, dpr);
+  const html = { dashboard: () => viewDashboard(proj), apbn: viewApbn, kabinet: viewKabinet, politik: () => viewPolitik(dpr), daerah: viewDaerah, program: () => viewProgram(proj), analisis: () => viewAnalisis(proj) }[activeTab]();
+  $('#view').innerHTML = `<div class="view stack">${html}</div>`;
+  if (activeTab === 'apbn') updateApbnPreview();
+}
+
+// =====================================================================
+// MODAL LAPORAN
+// =====================================================================
+function showQuarterlyReport(year, quarter, notes, ratingInfo) {
+  const proj = recalculateAPBN(state, false), dpr = getDprSupport(state);
+  const defOk = proj.deficitPct >= -3.0, debtOk = state.macro.debtRatio <= 60.0, eduOk = proj.eduPct >= 20.0;
+  const rule = (l, ok, txt) => `<div class="rule"><span>${l}</span><b class="${ok ? 'ok' : 'bad'}">${ok ? '✓ ' : '⚠ '}${txt}</b></div>`;
+  openModal({
+    kicker: `Evaluasi Berkala • Kuartal ${quarter} Tahun Ke-${year}`,
+    title: `Laporan Kinerja Fiskal Q${quarter} / Tahun ${year}`,
+    bodyHtml: `
+      <div class="grid cols-4" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat blue"><small style="color:#CFE1FF">PDB riil</small><b class="mono">${fmtNum(state.macro.gdpGrowth)}%</b></div>
+        <div class="stat ${defOk ? '' : 'gold'}"><small>Defisit APBN</small><b class="mono">${fmtNum(proj.deficitPct)}%</b></div>
+        <div class="stat"><small>Rasio utang</small><b class="mono">${fmtNum(state.macro.debtRatio, 1)}%</b></div>
+        <div class="stat gold"><small>Tax ratio</small><b class="mono">${fmtNum(proj.projTaxRatio)}%</b></div>
+      </div>
+      <div class="card"><div class="h3">Kepatuhan konstitusi & UU 17/2003</div>
+        ${rule('Defisit APBN ≤ 3,0% PDB', defOk, defOk ? 'Memenuhi' : 'Melampaui')}
+        ${rule('Rasio utang ≤ 60,0% PDB', debtOk, debtOk ? 'Memenuhi' : 'Melampaui')}
+        ${rule('Mandatory spending pendidikan ≥ 20%', eduOk, `${fmtNum(proj.eduPct, 1)}%`)}
+        <div class="rule"><span>Dukungan fraksi DPR RI</span><b class="mono">${dpr.yesSeats}/580 (${fmtNum(dpr.seatPct, 1)}%)</b></div>
+        <div class="rule"><span>CAD • Inflasi</span><b class="mono">${fmtNum(state.macro.cad)}% • ${fmtNum(state.macro.inflation)}%</b></div>
+      </div>
+      ${ratingInfo ? `<div class="note gold"><b>Tinjauan peringkat kredit Tahun ${ratingInfo.year}:</b> <span class="mono">${ratingInfo.rating}</span> (${ratingInfo.outlook}), skor ${ratingInfo.score}${ratingInfo.change > 0 ? ' — peringkat naik, premi risiko SBN turun.' : ratingInfo.change < 0 ? ' — peringkat turun, premi risiko SBN naik.' : ' — peringkat dipertahankan.'}</div>` : ''}
+      ${notes && notes.length ? `<div class="card"><div class="h3">Catatan kuartal</div>${notes.map((n) => `<div class="logline"><i class="important"></i><div>${n}</div></div>`).join('')}</div>` : ''}`,
+    footerHtml: `<button class="btn btn-gold" data-act="close">Masuk ke Kuartal Berikutnya ➔</button>`,
+  });
+}
+
+function showFinalTermReport(ratingInfo) {
+  const proj = recalculateAPBN(state, false), S = state.scores, M = state.macro;
+  const avgFunc = (S.alokasi + S.distribusi + S.stabilisasi) / 3;
+  const disc = (proj.deficitPct >= -3.0 ? 15 : 5) + (M.debtRatio <= 45 ? 15 : M.debtRatio <= 60 ? 10 : 2);
+  const doneRef = state.reforms.filter((r) => r.done).length;
+  let score = avgFunc * 0.30 + disc + S.marketTrust * 0.10 + S.publicTrust * 0.10 + S.presTrust * 0.08 + Math.min(doneRef, 8) * 1.5 + (state.rating.idx - 2) * 3;
+  if (state.endedEarly) score = Math.min(score, 45);
+  score = Math.round(clamp(score, 0, 100));
+  let pred = score >= 85 ? 'Begawan Fiskal Nusantara' : score >= 72 ? 'Penjaga APBN Andal (Teknokrat Unggul)' : score >= 58 ? 'Menteri Keuangan Moderat' : 'Fiskal Tertekan — Perlu Reformasi';
+  if (state.endedEarly) pred = 'Diberhentikan Presiden (Reshuffle)';
+  openModal({
+    kicker: state.endedEarly ? `Masa jabatan berakhir lebih awal • Tahun ${state.time.year}` : 'Purna tugas 5 tahun (20 kuartal • 240 minggu)',
+    title: `Rapor Akhir: ${pred}`,
+    bodyHtml: `
+      <div class="row between" style="gap:14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#00316A,var(--blue-d) 65%,var(--blue-l))">
+        <div><div class="eyebrow">${esc(state.meta.nama)} • ${esc(state.meta.nim)}</div><div style="font-size:19px;font-weight:800;margin-top:4px">${pred}</div>
+          <div class="small" style="color:#D6E6FF;margin-top:4px">Reformasi selesai ${doneRef}/${state.reforms.length} • Teori TKF ${state.theoriesPracticed.length} • Peringkat ${RATINGS[state.rating.idx]}</div></div>
+        <div style="width:80px;height:80px;border-radius:20px;background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;flex-shrink:0"><div><div style="font-size:10px;font-weight:800">SKOR</div><div class="mono" style="font-size:30px;font-weight:700;line-height:1">${score}</div></div></div>
+      </div>
+      <div class="grid cols-3" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><small>PDB riil akhir</small><b class="mono">${fmtNum(M.gdpGrowth)}%</b></div>
+        <div class="stat"><small>Defisit APBN akhir</small><b class="mono">${fmtNum(proj.deficitPct)}% PDB</b></div>
+        <div class="stat"><small>Rasio utang akhir</small><b class="mono">${fmtNum(M.debtRatio, 1)}% PDB</b></div>
+        <div class="stat"><small>Tax ratio akhir</small><b class="mono">${fmtNum(proj.projTaxRatio)}%</b></div>
+        <div class="stat"><small>Gini • Kemiskinan</small><b class="mono">${fmtNum(M.gini, 3)} • ${fmtNum(M.poverty, 1)}%</b></div>
+        <div class="stat"><small>Tax morale • Presiden</small><b class="mono">${Math.round(S.publicTrust)}% • ${Math.round(S.presTrust)}</b></div>
+      </div>
+      <div class="note">Skor menimbang tiga fungsi fiskal (30%), disiplin defisit dan utang (30 poin), kepercayaan pasar, publik, dan Presiden, reformasi tuntas, serta peringkat kredit.</div>`,
+    footerHtml: `<button class="btn btn-ghost" data-act="tab" data-tab="analisis">Lihat Grafik & Cetak PDF</button><button class="btn btn-gold" data-act="restart">Mulai Simulasi Baru</button>`,
+  });
+}
+
+function showGuide() {
+  openModal({
+    kicker: 'Panduan Akademik • Teori & Kebijakan Fiskal (PKN STAN)', title: 'Cara Bermain & Peta Literatur',
+    bodyHtml: `
+      <p>Anda menjabat <b>Menteri Keuangan RI</b> selama <b>5 tahun (20 kuartal, 240 minggu)</b>. Setiap minggu tersedia <b>3 Poin Aksi (AP)</b>.</p>
+      <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px">
+        <li><b>Meja Kerja:</b> putuskan nota dinas dalam negeri, global, integritas, dan program pemerintah. Nota <i>mendesak</i> harus selesai sebelum lanjut minggu.</li>
+        <li><b>APBN:</b> kelola PPN, PPh, cukai, belanja, dan pembiayaan dalam rambu UU 17/2003 (defisit ≤ 3%, utang ≤ 60%) dan UUD 1945 (pendidikan ≥ 20%).</li>
+        <li><b>Kabinet:</b> arahkan 3 Wamenkeu, Sekjen, 9 Dirjen, Itjen, dan 2 Kepala Badan; usulkan pergantian pejabat (Keppres).</li>
+        <li><b>Politik:</b> lobi 8 fraksi partai di DPR dan lakukan diplomasi keuangan. Kumpulkan ≥ <b>291 dari 580 kursi</b> untuk RUU APBN (masuk Q3) dan RUU perpajakan. Konsultasi DPD RI menambah dukungan daerah.</li>
+        <li><b>Daerah:</b> urutan penyelesaian <b>Kakanwil → Dirjen terkait → Menteri Keuangan</b>. Salah unit mengurangi peluang berhasil.</li>
+        <li><b>Program:</b> akselerasi program prioritas menaikkan kepercayaan Presiden, tetapi menambah defisit.</li>
+        <li><b>Evaluasi:</b> laporan tiap kuartal, tinjauan peringkat kredit tiap akhir tahun. Dua peringatan Presiden berarti reshuffle.</li>
+      </ul>
+      <div class="card"><div class="h3">Rujukan terintegrasi</div><ul style="padding-left:16px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px">${LITERATURE.map((l) => `<li>${l}</li>`).join('')}</ul></div>`,
+    footerHtml: `<button class="btn btn-blue" data-act="close">Mengerti</button>`,
+  });
+}
+
+function showMenu() {
+  openModal({
+    kicker: 'Manajemen Sesi', title: 'Simpan Kemajuan atau Mulai Ulang?',
+    bodyHtml: `<p class="sub">Kemajuan tersimpan otomatis di peramban (<i>localStorage</i>) setiap kali Anda mengambil keputusan atau berpindah minggu. Anda dapat melanjutkan nanti atau memulai skenario baru.</p>`,
+    footerHtml: `<button class="btn btn-ghost" data-act="close">Batal</button><button class="btn btn-gold" data-act="restart">Mulai Simulasi Baru</button>`,
+  });
+}
+
+// =====================================================================
+// LAYAR AWAL & EVENT
+// =====================================================================
+function renderStart() {
+  $('#bg-selector').innerHTML = BG_OPTIONS.map((b) => `<button type="button" class="choice ${selectedBg === b.id ? 'on' : ''}" data-act="pick-bg" data-val="${b.id}"><span style="font-size:22px;margin:0">${b.icon}</span><b>${b.name}</b><span>${b.desc}</span><em>${b.perk}</em></button>`).join('');
+  $('#scenario-selector').innerHTML = SCENARIOS.map((s) => `<button type="button" class="choice ${selectedScenario === s.id ? 'on' : ''}" data-act="pick-sc" data-val="${s.id}"><em style="margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em">${s.k}</em><b>${s.name}</b><span>${s.desc}</span></button>`).join('');
+}
+
+function launchApp(st) {
+  state = st; activeTab = 'dashboard';
+  $('#start-screen').classList.add('hidden');
+  $('#game-app').classList.remove('hidden');
+  window.scrollTo({ top: 0 });
+  renderAll();
+}
+
+function checkSavedGameOnStart() {
+  const saved = loadSavedGame(), btn = $('#btn-resume-sim');
+  if (saved && saved.time && !saved.time.finished) { btn.classList.remove('hidden'); $('#resume-meta').textContent = `(Thn ${saved.time.year} • Q${saved.time.quarter} • Mgg ${saved.time.week})`; }
+  else btn.classList.add('hidden');
+}
+
+function restartFromScratch() {
+  closeModal();
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* abaikan */ }
+  state = null;
+  $('#game-app').classList.add('hidden');
+  $('#start-screen').classList.remove('hidden');
+  renderStart(); checkSavedGameOnStart();
+  window.scrollTo({ top: 0 });
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act]');
+  if (e.target.id === 'modal-overlay') { closeModal(); return; }
+  if (!t) return;
+  const a = t.dataset.act;
+  switch (a) {
+    case 'close': closeModal(); break;
+    case 'tab': closeModal(); switchTab(t.dataset.tab); break;
+    case 'restart': restartFromScratch(); break;
+    case 'pick-bg': selectedBg = t.dataset.val; renderStart(); break;
+    case 'pick-sc': selectedScenario = t.dataset.val; renderStart(); break;
+    case 'start': {
+      const st = createInitialState($('#input-nama').value.trim(), $('#input-nim').value.trim(), selectedBg, selectedScenario);
+      state = st; saveGame(); launchApp(st); break;
+    }
+    case 'resume': { const s = loadSavedGame(); if (s) launchApp(s); break; }
+    case 'next': advanceOneWeek(false); break;
+    case 'month': advanceOneMonth(); break;
+    case 'guide': showGuide(); break;
+    case 'menu': showMenu(); break;
+    case 'opt': resolveInboxOption(t.dataset.uid, Number(t.dataset.idx)); break;
+    case 'vote': voteBill(t.dataset.id); break;
+    case 'lobby': lobbyFaction(t.dataset.fid, t.dataset.strat); break;
+    case 'assign': assignKanwil(t.dataset.issue, t.dataset.unit); break;
+    case 'boost': boostOfficial(t.dataset.unit); break;
+    case 'replace': proposeReplace(t.dataset.unit); break;
+    case 'escalate': escalateIssue(t.dataset.issue); break;
+    case 'dipl': doDiplomacy(t.dataset.id); break;
+    case 'reform': startReform(t.dataset.id); break;
+    case 'program': toggleProgram(t.dataset.id); break;
+    case 'kssk': holdKSSK(); break;
+    case 'dpd': consultDPD(); break;
+    case 'apply': applyDraftAPBN(); break;
+    case 'print': window.print(); break;
+    default: break;
+  }
+});
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (!state || !el.dataset || !el.dataset.bud || el.tagName === 'SELECT') return;
+  state.draftBudget[el.dataset.bud] = Number(el.value);
+  updateApbnPreview();
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (!state || !el.dataset || !el.dataset.bud || el.tagName !== 'SELECT') return;
+  state.draftBudget[el.dataset.bud] = el.value;
+  updateApbnPreview();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+renderStart();
+checkSavedGameOnStart();
+})();
+</script>
+</body>
+</html>
